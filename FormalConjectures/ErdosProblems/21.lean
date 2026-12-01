@@ -1722,4 +1722,440 @@ theorem card_twelve_five_v20_exists_deg_ge_four
   rw [Finset.sum_const, hV, smul_eq_mul] at hsum
   omega
 
+
+/-! ## Analytic Elimination of `|V| = 20` and Degree-4 Multiplicity Bounds for `|V| = 15..19` -/
+
+private noncomputable def deg4Set (F : Finset (Finset ℕ)) : Finset ℕ :=
+  (F.biUnion id).filter (fun v => deg F v = 4)
+
+private noncomputable def edgeDeg4 (F : Finset (Finset ℕ)) (A : Finset ℕ) : Finset ℕ :=
+  A.filter (fun v => deg F v = 4)
+
+@[category API, AMS 5]
+private lemma deg4Set_filter_mem_eq {F : Finset (Finset ℕ)} {A : Finset ℕ} (hA : A ∈ F) :
+    (deg4Set F).filter (· ∈ A) = edgeDeg4 F A := by
+  ext x
+  simp only [deg4Set, edgeDeg4, Finset.mem_filter, Finset.mem_biUnion, id_eq]
+  constructor
+  · rintro ⟨⟨_, hd4⟩, hxA⟩; exact ⟨hxA, hd4⟩
+  · rintro ⟨hxA, hd4⟩; exact ⟨⟨⟨A, hA, hxA⟩, hd4⟩, hxA⟩
+
+@[category API, AMS 5]
+private lemma deg_four_pair_cooccur {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12)
+    {u v : ℕ} (hu : deg F u = 4) (hv : deg F v = 4) :
+    ∃ A ∈ F, u ∈ A ∧ v ∈ A := by
+  by_contra hno
+  let Fu := F.filter (u ∈ ·)
+  let Fv := F.filter (v ∈ ·)
+  have hFu_card : Fu.card = 4 := hu
+  have hFv_card : Fv.card = 4 := hv
+  have hdisj : Disjoint Fu Fv := by
+    rw [Finset.disjoint_left]
+    intro A hAu hAv
+    exact hno ⟨A, (Finset.mem_filter.mp hAu).1,
+      (Finset.mem_filter.mp hAu).2, (Finset.mem_filter.mp hAv).2⟩
+  have hunion_card : (Fu ∪ Fv).card = 8 := by
+    rw [Finset.card_union_of_disjoint hdisj, hFu_card, hFv_card]
+  have hunion_sub : Fu ∪ Fv ⊆ F :=
+    Finset.union_subset (Finset.filter_subset _ F) (Finset.filter_subset _ F)
+  let R := F \ (Fu ∪ Fv)
+  have hR_card : R.card = 4 := by
+    dsimp only [R]
+    rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hunion_sub, h12, hunion_card]
+  have hNE : ∀ E ∈ F, E.Nonempty :=
+    fun E hE => Finset.card_pos.mp (by rw [hF.1 E hE]; omega)
+  obtain ⟨C, hCcard, hChit⟩ := exists_cover_of_intersecting 2 R
+    (fun X hX Y hY => hF.2.1 X (Finset.sdiff_subset hX) Y (Finset.sdiff_subset hY))
+    (fun X hX => hNE X (Finset.sdiff_subset hX))
+    (by omega)
+  let S := insert u (insert v C)
+  have hScard : S.card ≤ 4 := by
+    dsimp only [S]
+    have h1 := Finset.card_insert_le u (insert v C)
+    have h2 := Finset.card_insert_le v C
+    omega
+  have hSHit : HitsAll S F := by
+    intro E hEF
+    by_cases huE : u ∈ E
+    · exact ⟨u, Finset.mem_inter.mpr ⟨Finset.mem_insert_self u _, huE⟩⟩
+    · by_cases hvE : v ∈ E
+      · exact ⟨v, Finset.mem_inter.mpr
+          ⟨Finset.mem_insert_of_mem (Finset.mem_insert_self v C), hvE⟩⟩
+      · have hER : E ∈ R := by
+          refine Finset.mem_sdiff.mpr ⟨hEF, ?_⟩
+          intro hEU
+          rcases Finset.mem_union.mp hEU with hEu | hEv
+          · exact huE (Finset.mem_filter.mp hEu).2
+          · exact hvE (Finset.mem_filter.mp hEv).2
+        obtain ⟨y, hy⟩ := hChit E hER
+        exact ⟨y, Finset.mem_inter.mpr
+          ⟨Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_inter.mp hy).1)),
+            (Finset.mem_inter.mp hy).2⟩⟩
+  exact not_hitsAll_of_isErdosLovaszFamily hF (by omega) hSHit
+
+@[category API, AMS 5]
+private lemma sum_edgeDeg4_card_eq (F : Finset (Finset ℕ)) :
+    ∑ A ∈ F, (edgeDeg4 F A).card = 4 * (deg4Set F).card := by
+  have h1 : ∀ A ∈ F, (edgeDeg4 F A).card = ∑ v ∈ deg4Set F, if v ∈ A then 1 else 0 := by
+    intro A hA
+    rw [← deg4Set_filter_mem_eq hA, card_filter_eq_sum_ite]
+  rw [Finset.sum_congr rfl h1, Finset.sum_comm]
+  have h2 : ∀ v ∈ deg4Set F, (∑ A ∈ F, if v ∈ A then 1 else 0) = 4 := by
+    intro v hv
+    rw [← card_filter_eq_sum_ite]
+    exact (Finset.mem_filter.mp hv).2
+  rw [Finset.sum_congr rfl h2, sum_const_nat_eq, mul_comm]
+
+@[category API, AMS 5]
+private lemma v4_pairs_le_sum_edgeDeg4_pairs {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    (deg4Set F).card * ((deg4Set F).card - 1) ≤
+      ∑ A ∈ F, (edgeDeg4 F A).card * ((edgeDeg4 F A).card - 1) := by
+  have hu_bound : ∀ u ∈ deg4Set F,
+      (deg4Set F).card - 1 ≤
+        ∑ A ∈ F, if u ∈ A then (edgeDeg4 F A).card - 1 else 0 := by
+    intro u hu
+    have hu4 : deg F u = 4 := (Finset.mem_filter.mp hu).2
+    have hstep1 : (deg4Set F).card - 1 ≤
+        ∑ v ∈ (deg4Set F).erase u, ∑ A ∈ F, if u ∈ A ∧ v ∈ A then 1 else 0 := by
+      calc (deg4Set F).card - 1
+          = ((deg4Set F).erase u).card := (Finset.card_erase_of_mem hu).symm
+        _ = ∑ _v ∈ (deg4Set F).erase u, 1 := by rw [sum_const_nat_eq, mul_one]
+        _ ≤ ∑ v ∈ (deg4Set F).erase u, ∑ A ∈ F, if u ∈ A ∧ v ∈ A then 1 else 0 := by
+            refine Finset.sum_le_sum fun v hv => ?_
+            have hv4 : deg F v = 4 :=
+              (Finset.mem_filter.mp (Finset.mem_of_mem_erase hv)).2
+            obtain ⟨A, hAF, huA, hvA⟩ := deg_four_pair_cooccur hF h12 hu4 hv4
+            rw [← card_filter_eq_sum_ite]
+            exact Finset.card_pos.mpr ⟨A, Finset.mem_filter.mpr ⟨hAF, huA, hvA⟩⟩
+    rw [Finset.sum_comm] at hstep1
+    have hstep2 : ∀ A ∈ F,
+        (∑ v ∈ (deg4Set F).erase u, if u ∈ A ∧ v ∈ A then 1 else 0) =
+          if u ∈ A then (edgeDeg4 F A).card - 1 else 0 := by
+      intro A hA
+      by_cases huA : u ∈ A
+      · simp only [huA, true_and, ↓reduceIte]
+        rw [← card_filter_eq_sum_ite]
+        have heq : ((deg4Set F).erase u).filter (· ∈ A) = (edgeDeg4 F A).erase u := by
+          ext x
+          simp only [deg4Set, edgeDeg4, Finset.mem_filter, Finset.mem_erase,
+            Finset.mem_biUnion, id_eq]
+          constructor
+          · rintro ⟨⟨hxne, _, hxd4⟩, hxA⟩; exact ⟨hxne, hxA, hxd4⟩
+          · rintro ⟨hxne, hxA, hxd4⟩; exact ⟨⟨hxne, ⟨A, hA, hxA⟩, hxd4⟩, hxA⟩
+        have hu_edge : u ∈ edgeDeg4 F A := Finset.mem_filter.mpr ⟨huA, hu4⟩
+        rw [heq, Finset.card_erase_of_mem hu_edge]
+      · simp only [huA, false_and, ↓reduceIte, Finset.sum_const_zero]
+    exact Nat.le_trans hstep1 (Nat.le_of_eq (Finset.sum_congr rfl hstep2))
+  calc (deg4Set F).card * ((deg4Set F).card - 1)
+      = ∑ _u ∈ deg4Set F, ((deg4Set F).card - 1) := (sum_const_nat_eq _ _).symm
+    _ ≤ ∑ u ∈ deg4Set F, ∑ A ∈ F, if u ∈ A then (edgeDeg4 F A).card - 1 else 0 :=
+        Finset.sum_le_sum hu_bound
+    _ = ∑ A ∈ F, ∑ u ∈ deg4Set F, if u ∈ A then (edgeDeg4 F A).card - 1 else 0 :=
+        Finset.sum_comm
+    _ = ∑ A ∈ F, (edgeDeg4 F A).card * ((edgeDeg4 F A).card - 1) := by
+        refine Finset.sum_congr rfl fun A hA => ?_
+        rw [← Finset.sum_filter, deg4Set_filter_mem_eq hA, sum_const_nat_eq]
+
+@[category API, AMS 5]
+private lemma sum_deg_sub_one_ge_twelve_of_edgeDeg4_eq_three {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12)
+    {A : Finset ℕ} (hA : A ∈ F) (hUA_card : (edgeDeg4 F A).card = 3) :
+    12 ≤ ∑ v ∈ A, (deg F v - 1) := by
+  have hge11 : 11 ≤ ∑ v ∈ A, (deg F v - 1) := by
+    have h := sum_deg_sub_one_ge hF.2.1 hA
+    omega
+  by_contra hlt12
+  have hA_sum : (∑ v ∈ A, (deg F v - 1)) = 11 := by omega
+  have hlinA : ∀ B ∈ F.erase A, (A ∩ B).card = 1 := by
+    intro B hBerase
+    have hB : B ∈ F := Finset.mem_of_mem_erase hBerase
+    have hge1 : 1 ≤ (A ∩ B).card := Finset.card_pos.mpr (hF.2.1 A hA B hB)
+    by_contra hne1
+    have hlt1 : 1 < (A ∩ B).card := by omega
+    have hstrict : ∑ _E ∈ F.erase A, 1 < ∑ E ∈ F.erase A, (A ∩ E).card :=
+      Finset.sum_lt_sum
+        (fun E hE => Finset.card_pos.mpr (hF.2.1 A hA E (Finset.mem_of_mem_erase hE)))
+        ⟨B, hBerase, hlt1⟩
+    rw [sum_const_nat_eq, Finset.card_erase_of_mem hA, h12, mul_one,
+      ← sum_deg_sub_one_eq_sum_inter_card hA, hA_sum] at hstrict
+    omega
+  obtain ⟨u₁, u₂, u₃, hu12, hu13, hu23, hUA_eq⟩ := Finset.card_eq_three.mp hUA_card
+  have hu1_mem : u₁ ∈ edgeDeg4 F A := by rw [hUA_eq]; simp
+  have hu2_mem : u₂ ∈ edgeDeg4 F A := by rw [hUA_eq]; simp
+  have hu3_mem : u₃ ∈ edgeDeg4 F A := by rw [hUA_eq]; simp
+  have hu1A : u₁ ∈ A := (Finset.mem_filter.mp hu1_mem).1
+  have hu2A : u₂ ∈ A := (Finset.mem_filter.mp hu2_mem).1
+  have hu3A : u₃ ∈ A := (Finset.mem_filter.mp hu3_mem).1
+  have hu1_deg : deg F u₁ = 4 := (Finset.mem_filter.mp hu1_mem).2
+  have hu2_deg : deg F u₂ = 4 := (Finset.mem_filter.mp hu2_mem).2
+  have hu3_deg : deg F u₃ = 4 := (Finset.mem_filter.mp hu3_mem).2
+  let G₁ := (F.erase A).filter (u₁ ∈ ·)
+  let G₂ := (F.erase A).filter (u₂ ∈ ·)
+  let G₃ := (F.erase A).filter (u₃ ∈ ·)
+  have hG_card : ∀ u ∈ A, deg F u = 4 → ((F.erase A).filter (u ∈ ·)).card = 3 := by
+    intro u huA hudeg
+    have heq : (F.erase A).filter (u ∈ ·) = (F.filter (u ∈ ·)).erase A := by
+      ext B
+      simp only [Finset.mem_filter, Finset.mem_erase]
+      exact ⟨fun ⟨⟨h1, h2⟩, h3⟩ => ⟨h1, h2, h3⟩, fun ⟨h1, h2, h3⟩ => ⟨⟨h1, h2⟩, h3⟩⟩
+    rw [heq, Finset.card_erase_of_mem (Finset.mem_filter.mpr ⟨hA, huA⟩)]
+    change deg F u - 1 = 3
+    rw [hudeg]
+  have hG1_card : G₁.card = 3 := hG_card u₁ hu1A hu1_deg
+  have hG2_card : G₂.card = 3 := hG_card u₂ hu2A hu2_deg
+  have hG3_card : G₃.card = 3 := hG_card u₃ hu3A hu3_deg
+  have hG_disj : ∀ x ∈ A, ∀ y ∈ A, x ≠ y →
+      Disjoint ((F.erase A).filter (x ∈ ·)) ((F.erase A).filter (y ∈ ·)) := by
+    intro x hxA y hyA hxy
+    rw [Finset.disjoint_left]
+    intro B hBx hBy
+    have hBerase : B ∈ F.erase A := (Finset.mem_filter.mp hBx).1
+    have hxB : x ∈ B := (Finset.mem_filter.mp hBx).2
+    have hyB : y ∈ B := (Finset.mem_filter.mp hBy).2
+    have hsub : ({x, y} : Finset ℕ) ⊆ A ∩ B := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact Finset.mem_inter.mpr ⟨hxA, hxB⟩
+      · exact Finset.mem_inter.mpr ⟨hyA, hyB⟩
+    have h2 : 2 ≤ (A ∩ B).card := by
+      have hc : ({x, y} : Finset ℕ).card = 2 := Finset.card_pair hxy
+      exact hc ▸ Finset.card_le_card hsub
+    have h1 := hlinA B hBerase
+    omega
+  have hd12 : Disjoint G₁ G₂ := hG_disj u₁ hu1A u₂ hu2A hu12
+  have hd13 : Disjoint G₁ G₃ := hG_disj u₁ hu1A u₃ hu3A hu13
+  have hd23 : Disjoint G₂ G₃ := hG_disj u₂ hu2A u₃ hu3A hu23
+  have hd12_3 : Disjoint (G₁ ∪ G₂) G₃ := Finset.disjoint_union_left.mpr ⟨hd13, hd23⟩
+  let G123 := (G₁ ∪ G₂) ∪ G₃
+  have hG123_card : G123.card = 9 := by
+    dsimp only [G123]
+    rw [Finset.card_union_of_disjoint hd12_3, Finset.card_union_of_disjoint hd12,
+      hG1_card, hG2_card, hG3_card]
+  have hA_not_G123 : A ∉ G123 := by
+    intro hmem
+    simp only [G123, G₁, G₂, G₃, Finset.mem_union, Finset.mem_filter, Finset.mem_erase] at hmem
+    rcases hmem with (⟨⟨hne, _⟩, _⟩ | ⟨⟨hne, _⟩, _⟩) | ⟨⟨hne, _⟩, _⟩ <;> exact hne rfl
+  let H := insert A G123
+  have hH_card : H.card = 10 := by
+    dsimp only [H]
+    rw [Finset.card_insert_of_notMem hA_not_G123, hG123_card]
+  have hH_sub : H ⊆ F := by
+    intro B hB
+    rcases Finset.mem_insert.mp hB with rfl | hB'
+    · exact hA
+    · simp only [G123, G₁, G₂, G₃, Finset.mem_union, Finset.mem_filter, Finset.mem_erase] at hB'
+      rcases hB' with (⟨⟨_, hBF⟩, _⟩ | ⟨⟨_, hBF⟩, _⟩) | ⟨⟨_, hBF⟩, _⟩ <;> exact hBF
+  let R := F \ H
+  have hR_card : R.card = 2 := by
+    dsimp only [R]
+    rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hH_sub, h12, hH_card]
+  have hNE : ∀ E ∈ F, E.Nonempty := fun E hE => Finset.card_pos.mp (by rw [hF.1 E hE]; omega)
+  obtain ⟨C, hCcard, hChit⟩ := exists_cover_of_intersecting 1 R
+    (fun X hX Y hY => hF.2.1 X (Finset.sdiff_subset hX) Y (Finset.sdiff_subset hY))
+    (fun X hX => hNE X (Finset.sdiff_subset hX))
+    (by omega)
+  let S := insert u₁ (insert u₂ (insert u₃ C))
+  have hScard : S.card ≤ 4 := by
+    dsimp only [S]
+    have h1 := Finset.card_insert_le u₁ (insert u₂ (insert u₃ C))
+    have h2 := Finset.card_insert_le u₂ (insert u₃ C)
+    have h3 := Finset.card_insert_le u₃ C
+    omega
+  have hSHit : HitsAll S F := by
+    intro E hEF
+    by_cases hEA : E = A
+    · subst hEA
+      exact ⟨u₁, Finset.mem_inter.mpr ⟨Finset.mem_insert_self u₁ _, hu1A⟩⟩
+    · by_cases h1 : u₁ ∈ E
+      · exact ⟨u₁, Finset.mem_inter.mpr ⟨Finset.mem_insert_self u₁ _, h1⟩⟩
+      · by_cases h2 : u₂ ∈ E
+        · exact ⟨u₂, Finset.mem_inter.mpr
+            ⟨Finset.mem_insert_of_mem (Finset.mem_insert_self u₂ _), h2⟩⟩
+        · by_cases h3 : u₃ ∈ E
+          · exact ⟨u₃, Finset.mem_inter.mpr
+              ⟨Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_self u₃ C)),
+                h3⟩⟩
+          · have hER : E ∈ R := by
+              refine Finset.mem_sdiff.mpr ⟨hEF, ?_⟩
+              intro hEH
+              rcases Finset.mem_insert.mp hEH with rfl | hEG
+              · exact hEA rfl
+              · simp only [G123, G₁, G₂, G₃, Finset.mem_union, Finset.mem_filter] at hEG
+                rcases hEG with (⟨_, hu1E⟩ | ⟨_, hu2E⟩) | ⟨_, hu3E⟩
+                · exact h1 hu1E
+                · exact h2 hu2E
+                · exact h3 hu3E
+            obtain ⟨y, hy⟩ := hChit E hER
+            exact ⟨y, Finset.mem_inter.mpr
+              ⟨Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
+                (Finset.mem_insert_of_mem (Finset.mem_inter.mp hy).1)),
+                (Finset.mem_inter.mp hy).2⟩⟩
+  exact not_hitsAll_of_isErdosLovaszFamily hF (by omega) hSHit
+
+@[category API, AMS 5]
+private lemma edge_deg4_local_excess_bounds {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) {A : Finset ℕ} (hA : A ∈ F) :
+    (edgeDeg4 F A).card ≤ (∑ v ∈ A, (deg F v - 1) - 11) + 2 ∧
+      (edgeDeg4 F A).card * ((edgeDeg4 F A).card - 1) ≤
+        4 * (∑ v ∈ A, (deg F v - 1) - 11) + (edgeDeg4 F A).card := by
+  have hdeg_bounds : ∀ v ∈ F.biUnion id, 2 ≤ deg F v ∧ deg F v ≤ 4 :=
+    (card_twelve_five_structural_bounds hF h12).1
+  let UA := edgeDeg4 F A
+  let WA := A.filter (fun v => ¬(deg F v = 4))
+  have hUA_WA : UA.card + WA.card = 5 := by
+    have h := card_filter_add_card_filter_not A (fun v => deg F v = 4)
+    rw [hF.1 A hA] at h
+    exact h
+  have hWA_ge1 : ∀ v ∈ WA, 1 ≤ deg F v - 1 := by
+    intro v hv
+    have hvV : v ∈ F.biUnion id := Finset.mem_biUnion.mpr ⟨A, hA, (Finset.mem_filter.mp hv).1⟩
+    have ⟨h2, _⟩ := hdeg_bounds v hvV
+    omega
+  have hsum_ge : 2 * UA.card + 5 ≤ ∑ v ∈ A, (deg F v - 1) := by
+    have hs : ∑ v ∈ A, (deg F v - 1) =
+        (∑ v ∈ UA, (deg F v - 1)) + (∑ v ∈ WA, (deg F v - 1)) :=
+      (Finset.sum_filter_add_sum_filter_not A (fun v => deg F v = 4)
+        (fun v => deg F v - 1)).symm
+    have hsU : ∑ v ∈ UA, (deg F v - 1) = 3 * UA.card := by
+      have : ∀ v ∈ UA, deg F v - 1 = 3 := fun v hv => by rw [(Finset.mem_filter.mp hv).2]
+      rw [Finset.sum_congr rfl this, sum_const_nat_eq, mul_comm]
+    have hsW : WA.card ≤ ∑ v ∈ WA, (deg F v - 1) := by
+      calc WA.card = ∑ _v ∈ WA, 1 := by rw [sum_const_nat_eq, mul_one]
+        _ ≤ ∑ v ∈ WA, (deg F v - 1) := Finset.sum_le_sum hWA_ge1
+    omega
+  have hcases : UA.card = 0 ∨ UA.card = 1 ∨ UA.card = 2 ∨ UA.card = 3 ∨
+      UA.card = 4 ∨ UA.card = 5 := by omega
+  rcases hcases with hk | hk | hk | hk | hk | hk
+  · omega
+  · omega
+  · omega
+  · have h12ge : 12 ≤ ∑ v ∈ A, (deg F v - 1) :=
+      sum_deg_sub_one_ge_twelve_of_edgeDeg4_eq_three hF h12 hA hk
+    omega
+  · omega
+  · omega
+
+/-- Global degree-4 excess inequalities for any 12-edge Erdős–Lovász 5-family:
+`4 * n4 ≤ excess + 24` and `n4 * (n4 - 1) ≤ 4 * excess + 4 * n4`. -/
+@[category API, AMS 5]
+theorem card_twelve_five_v4_excess_bounds {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    let V := F.biUnion id
+    let n4 := (V.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card
+    let pairSum := ∑ v ∈ V, (F.filter (v ∈ ·)).card * ((F.filter (v ∈ ·)).card - 1)
+    4 * n4 ≤ (pairSum - 132) + 24 ∧
+      n4 * (n4 - 1) ≤ 4 * (pairSum - 132) + 4 * n4 := by
+  intro V n4 pairSum
+  have hloc_sum : (∑ A ∈ F, (∑ v ∈ A, (deg F v - 1) - 11)) + 132 = pairSum := by
+    have hadd : ∀ A ∈ F, (∑ v ∈ A, (deg F v - 1) - 11) + 11 = ∑ v ∈ A, (deg F v - 1) := by
+      intro A hA
+      have hge := sum_deg_sub_one_ge hF.2.1 hA
+      omega
+    calc (∑ A ∈ F, (∑ v ∈ A, (deg F v - 1) - 11)) + 132
+        = (∑ A ∈ F, (∑ v ∈ A, (deg F v - 1) - 11)) + ∑ _A ∈ F, 11 := by
+            rw [sum_const_nat_eq, h12]
+      _ = ∑ A ∈ F, ((∑ v ∈ A, (deg F v - 1) - 11) + 11) := Finset.sum_add_distrib.symm
+      _ = ∑ A ∈ F, ∑ v ∈ A, (deg F v - 1) := Finset.sum_congr rfl hadd
+      _ = pairSum := sum_deg_mul_sub_one_eq_sum_edge_sum F
+  have hb1 : ∑ A ∈ F, (edgeDeg4 F A).card ≤
+      ∑ A ∈ F, ((∑ v ∈ A, (deg F v - 1) - 11) + 2) :=
+    Finset.sum_le_sum fun A hA => (edge_deg4_local_excess_bounds hF h12 hA).1
+  rw [sum_edgeDeg4_card_eq, Finset.sum_add_distrib, sum_const_nat_eq, h12] at hb1
+  change 4 * n4 ≤ (∑ A ∈ F, (∑ v ∈ A, (deg F v - 1) - 11)) + 12 * 2 at hb1
+  have hb2 : n4 * (n4 - 1) ≤
+      ∑ A ∈ F, (4 * (∑ v ∈ A, (deg F v - 1) - 11) + (edgeDeg4 F A).card) :=
+    (v4_pairs_le_sum_edgeDeg4_pairs hF h12).trans
+      (Finset.sum_le_sum fun A hA => (edge_deg4_local_excess_bounds hF h12 hA).2)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, sum_edgeDeg4_card_eq] at hb2
+  change n4 * (n4 - 1) ≤ 4 * (∑ A ∈ F, (∑ v ∈ A, (deg F v - 1) - 11)) + 4 * n4 at hb2
+  omega
+
+/-- Complete computer-free analytic elimination of `|V(F)| = 20` for 12-edge Erdős–Lovász
+5-families: `4 * n4 ≤ excess + 24` with `excess + n3 = 8` and `n3 + 2 * n4 = 20` forces
+`n4 = 6, excess = 0`, violating `n4 * (n4 - 1) ≤ 4 * excess + 4 * n4` (`30 ≤ 24`). -/
+@[category API, AMS 5]
+theorem card_twelve_five_v20_impossible {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    (F.biUnion id).card ≠ 20 := by
+  intro h20
+  have hvc := card_twelve_five_vertex_count_eq hF h12
+  have hex := card_twelve_five_excess_bound hF h12
+  have hv4 := card_twelve_five_v4_excess_bounds hF h12
+  dsimp only at hvc hex hv4
+  rw [h20] at hvc hex
+  omega
+
+/-- Tightened vertex range `15 ≤ |V(F)| ≤ 19` and mandatory degree-4 multiplicity lower bound
+`3 * (20 - |V(F)|) ≤ n4` (`n4 ≥ 15, 12, 9, 6, 3` for `|V| = 15..19`) plus `n4 ≤ 9` at `|V| = 19`.
+-/
+@[category API, AMS 5]
+theorem card_twelve_five_vertex_le_nineteen {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    let V := F.biUnion id
+    let n4 := (V.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card
+    15 ≤ V.card ∧ V.card ≤ 19 ∧
+      3 * (20 - V.card) ≤ n4 ∧
+      (V.card = 19 → 4 ≤ n4 ∧ n4 ≤ 9) := by
+  intro V n4
+  have ⟨h15, h20⟩ := card_twelve_five_vertex_le_twenty hF h12
+  have hne20 := card_twelve_five_v20_impossible hF h12
+  have hvc := card_twelve_five_vertex_count_eq hF h12
+  have hex := card_twelve_five_excess_bound hF h12
+  have hv4 := card_twelve_five_v4_excess_bounds hF h12
+  dsimp only at hvc hex hv4
+  refine ⟨h15, by omega, by omega, fun h19 => ⟨?_, by omega⟩⟩
+  by_contra hlt4
+  have hn4_eq3 : n4 = 3 := by omega
+  have hn2_zero : (V.filter (fun v => deg F v = 2)).card = 0 := by omega
+  have hpair_132 : ∑ v ∈ V, deg F v * (deg F v - 1) = 132 := by omega
+  have hdeg_ge3 : ∀ v ∈ V, 3 ≤ deg F v := by
+    intro v hv
+    have ⟨h2, _⟩ := (card_twelve_five_structural_bounds hF h12).1 v hv
+    by_contra hlt3
+    have hd2 : deg F v = 2 := by omega
+    have hpos : 0 < (V.filter (fun u => deg F u = 2)).card :=
+      Finset.card_pos.mpr ⟨v, Finset.mem_filter.mpr ⟨hv, hd2⟩⟩
+    omega
+  have hA_sum : ∀ A ∈ F, ∑ v ∈ A, (deg F v - 1) = 11 := by
+    intro A hA
+    have hge : 11 ≤ ∑ v ∈ A, (deg F v - 1) := by
+      have h := sum_deg_sub_one_ge hF.2.1 hA; omega
+    by_contra hne
+    have hlt : 11 < ∑ v ∈ A, (deg F v - 1) := by omega
+    have hstrict : ∑ _B ∈ F, 11 < ∑ B ∈ F, ∑ v ∈ B, (deg F v - 1) :=
+      Finset.sum_lt_sum (fun B hB => by have h := sum_deg_sub_one_ge hF.2.1 hB; omega)
+        ⟨A, hA, hlt⟩
+    rw [sum_const_nat_eq, h12, sum_deg_mul_sub_one_eq_sum_edge_sum] at hstrict
+    change 12 * 11 < ∑ v ∈ V, deg F v * (deg F v - 1) at hstrict
+    omega
+  have hHit : HitsAll (deg4Set F) F := by
+    intro A hA
+    have hk_pos : 0 < (edgeDeg4 F A).card := by
+      by_contra hk0
+      have hk_eq0 : (edgeDeg4 F A).card = 0 := by omega
+      have hle2 : ∀ v ∈ A, deg F v - 1 ≤ 2 := by
+        intro v hvA
+        have hvV : v ∈ V := Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩
+        have ⟨_, h4⟩ := (card_twelve_five_structural_bounds hF h12).1 v hvV
+        have hne4 : deg F v ≠ 4 := by
+          intro hd4
+          have hpos : 0 < (edgeDeg4 F A).card :=
+            Finset.card_pos.mpr ⟨v, Finset.mem_filter.mpr ⟨hvA, hd4⟩⟩
+          omega
+        omega
+      have hsum_le10 : ∑ v ∈ A, (deg F v - 1) ≤ 10 := by
+        calc ∑ v ∈ A, (deg F v - 1) ≤ ∑ _v ∈ A, 2 := Finset.sum_le_sum hle2
+          _ = 10 := by rw [sum_const_nat_eq, hF.1 A hA]
+      have := hA_sum A hA
+      omega
+    obtain ⟨v, hv⟩ := Finset.card_pos.mp hk_pos
+    have hvA : v ∈ A := (Finset.mem_filter.mp hv).1
+    have hvd4 : deg F v = 4 := (Finset.mem_filter.mp hv).2
+    exact ⟨v, Finset.mem_inter.mpr
+      ⟨Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩, hvd4⟩, hvA⟩⟩
+  exact not_hitsAll_of_isErdosLovaszFamily hF (by change n4 ≤ 5 - 1; omega) hHit
+
 end Erdos21
