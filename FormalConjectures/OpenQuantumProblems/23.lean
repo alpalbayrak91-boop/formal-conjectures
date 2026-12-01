@@ -328,14 +328,195 @@ lemma hesseFamily_normalized (i : Fin 9) :
       omega_norm, omega2_norm, abs_of_pos sqrt2_pos]
   all_goals (try (field_simp; linarith [h2]))
 
+private lemma hesseS_mul_self : hesseS * hesseS = 1 / 2 :=
+  Real.mul_self_sqrt (by norm_num)
+
+private lemma omega_normSq : Complex.normSq ω = 1 := by
+  simp [ω, Complex.normSq_apply]
+  nlinarith [(Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 3))]
+
+private lemma omega_re : ω.re = -1 / 2 := by simp [ω]
+
+private lemma omega_im : ω.im = Real.sqrt 3 / 2 := by simp [ω]
+
+private lemma omega_sq_re : (ω ^ 2).re = -1 / 2 := by
+  simp [ω, sq, Complex.mul_re]
+  nlinarith [(Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 3))]
+
+private lemma omega_sq_im : (ω ^ 2).im = -(Real.sqrt 3 / 2) := by
+  simp [ω, sq, Complex.mul_im]
+  ring
+
+private lemma star_omega : star ω = ω ^ 2 := by
+  apply Complex.ext
+  · simp [omega_re, omega_sq_re]
+  · simp [omega_im, omega_sq_im]
+
+private lemma omega_mul_omega_sq : ω * ω ^ 2 = 1 := by
+  apply Complex.ext
+  · simp [Complex.mul_re, omega_re, omega_im, omega_sq_re, omega_sq_im]
+    nlinarith [(Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 3))]
+  · simp [Complex.mul_im, omega_re, omega_im, omega_sq_re, omega_sq_im]
+    ring
+
+private lemma omega_sq_mul_omega_sq : ω ^ 2 * ω ^ 2 = ω := by
+  calc ω ^ 2 * ω ^ 2 = (ω * ω ^ 2) * ω := by ring
+    _ = 1 * ω := by rw [omega_mul_omega_sq]
+    _ = ω := one_mul ω
+
+private lemma star_omega_sq : star (ω ^ 2) = ω := by
+  rw [star_pow, star_omega, sq, omega_sq_mul_omega_sq]
+
+private lemma conj_omega_pow2 : (starRingEnd ℂ) ω ^ 2 = ω := by
+  rw [← map_pow, ← Complex.star_def, star_omega_sq]
+
+private def omegaPow : Fin 3 → ℂ
+  | 0 => 1
+  | 1 => ω
+  | _ => ω ^ 2
+
+private lemma omegaPow_normSq (u : Fin 3) : Complex.normSq (omegaPow u) = 1 := by
+  fin_cases u <;> simp [omegaPow, omega_normSq]
+
+private lemma star_omegaPow_mul_re (u v : Fin 3) (huv : u ≠ v) :
+    (star (omegaPow u) * omegaPow v).re = -1 / 2 := by
+  fin_cases u <;> fin_cases v <;> (try exact False.elim (huv rfl))
+  · simp [omegaPow, omega_re]
+  · simp [omegaPow, omega_sq_re]
+  · simp [omegaPow, star_omega, omega_sq_re]
+  · simp [omegaPow, star_omega, omega_sq_mul_omega_sq, omega_re]
+  · simp [omegaPow, conj_omega_pow2, omega_re]
+  · simp [omegaPow, conj_omega_pow2, ← sq, omega_sq_re]
+
+private lemma normSq_real_linear_unit (a b : ℝ) (z : ℂ)
+    (hz1 : Complex.normSq z = 1) (hzre : z.re = -1 / 2) :
+    Complex.normSq ((a : ℂ) + (b : ℂ) * z) = a ^ 2 - a * b + b ^ 2 := by
+  rw [Complex.normSq_apply] at hz1 ⊢
+  simp [Complex.mul_re, Complex.mul_im]
+  nlinarith
+
+private lemma overlapSq_vec3 (a₀ a₁ a₂ b₀ b₁ b₂ : ℂ) :
+    overlapSq (vec3 a₀ a₁ a₂) (vec3 b₀ b₁ b₂) =
+      ((a₀.re * b₀.re + a₀.im * b₀.im) +
+        (a₁.re * b₁.re + a₁.im * b₁.im) +
+        (a₂.re * b₂.re + a₂.im * b₂.im)) ^ 2 +
+      ((a₀.re * b₀.im - a₀.im * b₀.re) +
+        (a₁.re * b₁.im - a₁.im * b₁.re) +
+        (a₂.re * b₂.im - a₂.im * b₂.re)) ^ 2 := by
+  unfold overlapSq vec3 mkStateVector
+  rw [Fin.sum_univ_three]
+  simp [Complex.normSq_apply, sq]
+  ring
+
+private lemma overlapSq_vec3_rot (a₀ a₁ a₂ b₀ b₁ b₂ : ℂ) :
+    overlapSq (vec3 a₀ a₁ a₂) (vec3 b₀ b₁ b₂) =
+      overlapSq (vec3 a₁ a₂ a₀) (vec3 b₁ b₂ b₀) := by
+  rw [overlapSq_vec3, overlapSq_vec3]; ring
+
+private lemma overlapSq_vec3_symm (a₀ a₁ a₂ b₀ b₁ b₂ : ℂ) :
+    overlapSq (vec3 a₀ a₁ a₂) (vec3 b₀ b₁ b₂) =
+      overlapSq (vec3 b₀ b₁ b₂) (vec3 a₀ a₁ a₂) := by
+  rw [overlapSq_vec3, overlapSq_vec3]; ring
+
+private def hesseTerm (u : Fin 3) : ℂ := -((hesseS : ℂ) * omegaPow u)
+
+private def hesseB0 (u : Fin 3) : StateVector 3 := vec3 0 (hesseS : ℂ) (hesseTerm u)
+
+private def hesseB1 (u : Fin 3) : StateVector 3 := vec3 (hesseTerm u) 0 (hesseS : ℂ)
+
+private def hesseBlockVec (b u : Fin 3) : StateVector 3 :=
+  if b.val = 0 then hesseB0 u else if b.val = 1 then hesseB1 u else vec3 (hesseS : ℂ) (hesseTerm u) 0
+
+private lemma hesseFamily_eq_blockVec (i : Fin 9) :
+    hesseFamily i =
+      hesseBlockVec ⟨i.val / 3, by omega⟩ ⟨i.val % 3, by omega⟩ := by
+  fin_cases i <;> simp [hesseFamily, hesseBlockVec, hesseB0, hesseB1, hesseTerm, omegaPow]
+
+private lemma overlapSq_hesse_intra0 (u v : Fin 3) (huv : u ≠ v) :
+    overlapSq (hesseB0 u) (hesseB0 v) = 1 / 4 := by
+  unfold overlapSq hesseB0 hesseTerm vec3 mkStateVector
+  rw [Fin.sum_univ_three]
+  change Complex.normSq (star (0 : ℂ) * (0 : ℂ) + star (hesseS : ℂ) * (hesseS : ℂ) +
+      star (-((hesseS : ℂ) * omegaPow u)) * (-((hesseS : ℂ) * omegaPow v))) = 1 / 4
+  have hexp : star (0 : ℂ) * (0 : ℂ) + star (hesseS : ℂ) * (hesseS : ℂ) +
+      star (-((hesseS : ℂ) * omegaPow u)) * (-((hesseS : ℂ) * omegaPow v)) =
+      (((1 / 2 : ℝ) : ℂ) + ((1 / 2 : ℝ) : ℂ) * (star (omegaPow u) * omegaPow v)) := by
+    simp only [star_zero, zero_mul, zero_add, star_neg, star_mul, Complex.star_def,
+      Complex.conj_ofReal, neg_mul, mul_neg, neg_neg]
+    calc (hesseS : ℂ) * (hesseS : ℂ) +
+          (star (omegaPow u) * (hesseS : ℂ)) * ((hesseS : ℂ) * omegaPow v)
+        = ((hesseS * hesseS : ℝ) : ℂ) +
+          ((hesseS * hesseS : ℝ) : ℂ) * (star (omegaPow u) * omegaPow v) := by
+            push_cast; ring
+      _ = (((1 / 2 : ℝ) : ℂ) + ((1 / 2 : ℝ) : ℂ) * (star (omegaPow u) * omegaPow v)) := by
+            rw [hesseS_mul_self]
+  rw [hexp, normSq_real_linear_unit (1 / 2) (1 / 2) (star (omegaPow u) * omegaPow v)]
+  · norm_num
+  · simp [Complex.normSq_mul, Complex.normSq_conj, omegaPow_normSq]
+  · exact star_omegaPow_mul_re u v huv
+
+private lemma overlapSq_hesse_inter01 (u v : Fin 3) :
+    overlapSq (hesseB0 u) (hesseB1 v) = 1 / 4 := by
+  unfold overlapSq hesseB0 hesseB1 hesseTerm vec3 mkStateVector
+  rw [Fin.sum_univ_three]
+  change Complex.normSq (star (0 : ℂ) * (-((hesseS : ℂ) * omegaPow v)) +
+      star (hesseS : ℂ) * (0 : ℂ) +
+      star (-((hesseS : ℂ) * omegaPow u)) * (hesseS : ℂ)) = 1 / 4
+  simp [Complex.normSq_mul, Complex.normSq_conj, Complex.normSq_neg,
+    Complex.normSq_ofReal, omegaPow_normSq, hesseS_mul_self]
+  norm_num
+
 /-- The Hesse qutrit SIC family has the correct constant pairwise overlap. -/
 @[category test, AMS 15 47 81]
 lemma hesseFamily_pairwise :
-    HasConstantOverlapSq (sicOverlapSq 3) hesseFamily := by sorry
+    HasConstantOverlapSq (sicOverlapSq 3) hesseFamily := by
+  have hsic3 : sicOverlapSq 3 = 1 / 4 := by simp [sicOverlapSq]; norm_num
+  intro i j hij
+  rw [hsic3, hesseFamily_eq_blockVec i, hesseFamily_eq_blockVec j]
+  generalize hbi : (⟨i.val / 3, by omega⟩ : Fin 3) = bi
+  generalize hui : (⟨i.val % 3, by omega⟩ : Fin 3) = ui
+  generalize hbj : (⟨j.val / 3, by omega⟩ : Fin 3) = bj
+  generalize huj : (⟨j.val % 3, by omega⟩ : Fin 3) = uj
+  have hne_u : bi = bj → ui ≠ uj := by
+    intro hb hu
+    have hdiv : i.val / 3 = j.val / 3 := by
+      have := congrArg Fin.val (hbi.trans (hb.trans hbj.symm))
+      simpa using this
+    have hmod : i.val % 3 = j.val % 3 := by
+      have := congrArg Fin.val (hui.trans (hu.trans huj.symm))
+      simpa using this
+    exact hij (Fin.ext (by omega))
+  clear hbi hui hbj huj hij i j
+  fin_cases bi <;> fin_cases bj <;>
+    simp only [hesseBlockVec, ↓reduceIte,
+      (by decide : ¬(2 : ℕ) = 0), (by decide : ¬(2 : ℕ) = 1), (by decide : ¬(1 : ℕ) = 0)]
+  · exact overlapSq_hesse_intra0 ui uj (hne_u rfl)
+  · exact overlapSq_hesse_inter01 ui uj
+  · dsimp only [hesseB0]
+    rw [overlapSq_vec3_symm, ← overlapSq_vec3_rot]
+    exact overlapSq_hesse_inter01 uj ui
+  · dsimp only [hesseB0, hesseB1]
+    rw [overlapSq_vec3_symm]
+    exact overlapSq_hesse_inter01 uj ui
+  · dsimp only [hesseB1]
+    rw [← overlapSq_vec3_rot, ← overlapSq_vec3_rot]
+    exact overlapSq_hesse_intra0 ui uj (hne_u rfl)
+  · dsimp only [hesseB1]
+    rw [← overlapSq_vec3_rot, ← overlapSq_vec3_rot]
+    exact overlapSq_hesse_inter01 ui uj
+  · dsimp only [hesseB0]
+    rw [← overlapSq_vec3_rot]
+    exact overlapSq_hesse_inter01 ui uj
+  · dsimp only [hesseB1]
+    rw [overlapSq_vec3_symm, ← overlapSq_vec3_rot, ← overlapSq_vec3_rot]
+    exact overlapSq_hesse_inter01 uj ui
+  · rw [← overlapSq_vec3_rot]
+    exact overlapSq_hesse_intra0 ui uj (hne_u rfl)
 
 /-- Dimension $3$ admits a SIC-POVM, witnessed by the Hesse qutrit SIC. -/
 @[category test, AMS 15 47 81]
-theorem hasSICPOVM_three : HasSICPOVM 3 := by sorry
+theorem hasSICPOVM_three : HasSICPOVM 3 := by
+  exact ⟨hesseFamily, hesseFamily_normalized, hesseFamily_pairwise⟩
 
 /-- Every vector in the BB84 family is normalized. -/
 @[category test, AMS 15 47 81]
