@@ -396,8 +396,8 @@ private lemma overlapSq_hesse_intra0 (u v : Fin 3) (huv : u ≠ v) :
     ( simp [hesseBlockVec, hesseTerm, overlapSq_vec3, Complex.mul_re, Complex.mul_im,
         omega_re, omega_im, omega_sq_re, omega_sq_im]
       ring_nf
-      repeat (first | rw [hesseS_pow4] | rw [hesseS_sq] | rw [sqrt3_sq])
-      norm_num )
+      repeat (first | rw [hesseS_pow4] | rw [hesseS_sq] | rw [sqrt3_pow4] | rw [sqrt3_sq])
+      try norm_num )
 
 private lemma overlapSq_hesse_inter01 (u v : Fin 3) :
     overlapSq (hesseBlockVec 0 u) (hesseBlockVec 1 v) = (1 / 4 : ℝ) := by
@@ -405,8 +405,8 @@ private lemma overlapSq_hesse_inter01 (u v : Fin 3) :
     ( simp [hesseBlockVec, hesseTerm, overlapSq_vec3, Complex.mul_re, Complex.mul_im,
         omega_re, omega_im, omega_sq_re, omega_sq_im]
       ring_nf
-      repeat (first | rw [hesseS_pow4] | rw [hesseS_sq] | rw [sqrt3_sq])
-      norm_num )
+      repeat (first | rw [hesseS_pow4] | rw [hesseS_sq] | rw [sqrt3_pow4] | rw [sqrt3_sq])
+      try norm_num )
 
 /-- The Hesse qutrit SIC family has the correct constant pairwise overlap. -/
 @[category test, AMS 15 47 81]
