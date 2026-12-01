@@ -735,12 +735,298 @@ set_option linter.style.formal_proof_palomar false in
 theorem ame_6_2_exists : ExistsAME 6 2 := by
   sorry
 
+lemma rains_complex_shadow_eval (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 : ℂ)
+    (h_0_0_0 : (a0 * b0 + a1 * b1 + a2 * b2 + a3 * b3) = (1 / 4 : ℂ)) (h_0_0_1 : (a0 * b4 + a1 * b5 + a2 * b6 + a3 * b7) = (0 : ℂ)) (h_0_0_2 : (a0 * b8 + a1 * b9 + a2 * b10 + a3 * b11) = (0 : ℂ)) (h_0_0_3 : (a0 * b12 + a1 * b13 + a2 * b14 + a3 * b15) = (0 : ℂ)) (h_0_1_0 : (a4 * b0 + a5 * b1 + a6 * b2 + a7 * b3) = (0 : ℂ)) (h_0_1_1 : (a4 * b4 + a5 * b5 + a6 * b6 + a7 * b7) = (1 / 4 : ℂ)) (h_0_1_2 : (a4 * b8 + a5 * b9 + a6 * b10 + a7 * b11) = (0 : ℂ)) (h_0_1_3 : (a4 * b12 + a5 * b13 + a6 * b14 + a7 * b15) = (0 : ℂ)) (h_0_2_0 : (a8 * b0 + a9 * b1 + a10 * b2 + a11 * b3) = (0 : ℂ)) (h_0_2_1 : (a8 * b4 + a9 * b5 + a10 * b6 + a11 * b7) = (0 : ℂ)) (h_0_2_2 : (a8 * b8 + a9 * b9 + a10 * b10 + a11 * b11) = (1 / 4 : ℂ)) (h_0_2_3 : (a8 * b12 + a9 * b13 + a10 * b14 + a11 * b15) = (0 : ℂ)) (h_0_3_0 : (a12 * b0 + a13 * b1 + a14 * b2 + a15 * b3) = (0 : ℂ)) (h_0_3_1 : (a12 * b4 + a13 * b5 + a14 * b6 + a15 * b7) = (0 : ℂ)) (h_0_3_2 : (a12 * b8 + a13 * b9 + a14 * b10 + a15 * b11) = (0 : ℂ)) (h_0_3_3 : (a12 * b12 + a13 * b13 + a14 * b14 + a15 * b15) = (1 / 4 : ℂ)) (h_1_0_0 : (a0 * b0 + a1 * b1 + a4 * b4 + a5 * b5) = (1 / 4 : ℂ)) (h_1_0_1 : (a0 * b2 + a1 * b3 + a4 * b6 + a5 * b7) = (0 : ℂ)) (h_1_0_2 : (a0 * b8 + a1 * b9 + a4 * b12 + a5 * b13) = (0 : ℂ)) (h_1_0_3 : (a0 * b10 + a1 * b11 + a4 * b14 + a5 * b15) = (0 : ℂ)) (h_1_1_0 : (a2 * b0 + a3 * b1 + a6 * b4 + a7 * b5) = (0 : ℂ)) (h_1_1_1 : (a2 * b2 + a3 * b3 + a6 * b6 + a7 * b7) = (1 / 4 : ℂ)) (h_1_1_2 : (a2 * b8 + a3 * b9 + a6 * b12 + a7 * b13) = (0 : ℂ)) (h_1_1_3 : (a2 * b10 + a3 * b11 + a6 * b14 + a7 * b15) = (0 : ℂ)) (h_1_2_0 : (a8 * b0 + a9 * b1 + a12 * b4 + a13 * b5) = (0 : ℂ)) (h_1_2_1 : (a8 * b2 + a9 * b3 + a12 * b6 + a13 * b7) = (0 : ℂ)) (h_1_2_2 : (a8 * b8 + a9 * b9 + a12 * b12 + a13 * b13) = (1 / 4 : ℂ)) (h_1_2_3 : (a8 * b10 + a9 * b11 + a12 * b14 + a13 * b15) = (0 : ℂ)) (h_1_3_0 : (a10 * b0 + a11 * b1 + a14 * b4 + a15 * b5) = (0 : ℂ)) (h_1_3_1 : (a10 * b2 + a11 * b3 + a14 * b6 + a15 * b7) = (0 : ℂ)) (h_1_3_2 : (a10 * b8 + a11 * b9 + a14 * b12 + a15 * b13) = (0 : ℂ)) (h_1_3_3 : (a10 * b10 + a11 * b11 + a14 * b14 + a15 * b15) = (1 / 4 : ℂ)) (h_2_0_0 : (a0 * b0 + a2 * b2 + a4 * b4 + a6 * b6) = (1 / 4 : ℂ)) (h_2_0_1 : (a0 * b1 + a2 * b3 + a4 * b5 + a6 * b7) = (0 : ℂ)) (h_2_0_2 : (a0 * b8 + a2 * b10 + a4 * b12 + a6 * b14) = (0 : ℂ)) (h_2_0_3 : (a0 * b9 + a2 * b11 + a4 * b13 + a6 * b15) = (0 : ℂ)) (h_2_1_0 : (a1 * b0 + a3 * b2 + a5 * b4 + a7 * b6) = (0 : ℂ)) (h_2_1_1 : (a1 * b1 + a3 * b3 + a5 * b5 + a7 * b7) = (1 / 4 : ℂ)) (h_2_1_2 : (a1 * b8 + a3 * b10 + a5 * b12 + a7 * b14) = (0 : ℂ)) (h_2_1_3 : (a1 * b9 + a3 * b11 + a5 * b13 + a7 * b15) = (0 : ℂ)) (h_2_2_0 : (a8 * b0 + a10 * b2 + a12 * b4 + a14 * b6) = (0 : ℂ)) (h_2_2_1 : (a8 * b1 + a10 * b3 + a12 * b5 + a14 * b7) = (0 : ℂ)) (h_2_2_2 : (a8 * b8 + a10 * b10 + a12 * b12 + a14 * b14) = (1 / 4 : ℂ)) (h_2_2_3 : (a8 * b9 + a10 * b11 + a12 * b13 + a14 * b15) = (0 : ℂ)) (h_2_3_0 : (a9 * b0 + a11 * b2 + a13 * b4 + a15 * b6) = (0 : ℂ)) (h_2_3_1 : (a9 * b1 + a11 * b3 + a13 * b5 + a15 * b7) = (0 : ℂ)) (h_2_3_2 : (a9 * b8 + a11 * b10 + a13 * b12 + a15 * b14) = (0 : ℂ)) (h_2_3_3 : (a9 * b9 + a11 * b11 + a13 * b13 + a15 * b15) = (1 / 4 : ℂ)) :
+    (2 * ((a0 * a15) + -(a1 * a14) + -(a2 * a13) + (a3 * a12) + -(a4 * a11) + (a5 * a10) + (a6 * a9) + -(a7 * a8))) * (2 * ((b0 * b15) + -(b1 * b14) + -(b2 * b13) + (b3 * b12) + -(b4 * b11) + (b5 * b10) + (b6 * b9) + -(b7 * b8))) = (-(1 / 2) : ℂ) := by
+  let g0_00 : ℂ := (a0 * b0 + a1 * b1 + a2 * b2 + a3 * b3)
+  let g0_01 : ℂ := (a0 * b4 + a1 * b5 + a2 * b6 + a3 * b7)
+  let g0_02 : ℂ := (a0 * b8 + a1 * b9 + a2 * b10 + a3 * b11)
+  let g0_03 : ℂ := (a0 * b12 + a1 * b13 + a2 * b14 + a3 * b15)
+  let g0_10 : ℂ := (a4 * b0 + a5 * b1 + a6 * b2 + a7 * b3)
+  let g0_11 : ℂ := (a4 * b4 + a5 * b5 + a6 * b6 + a7 * b7)
+  let g0_12 : ℂ := (a4 * b8 + a5 * b9 + a6 * b10 + a7 * b11)
+  let g0_13 : ℂ := (a4 * b12 + a5 * b13 + a6 * b14 + a7 * b15)
+  let g0_20 : ℂ := (a8 * b0 + a9 * b1 + a10 * b2 + a11 * b3)
+  let g0_21 : ℂ := (a8 * b4 + a9 * b5 + a10 * b6 + a11 * b7)
+  let g0_22 : ℂ := (a8 * b8 + a9 * b9 + a10 * b10 + a11 * b11)
+  let g0_23 : ℂ := (a8 * b12 + a9 * b13 + a10 * b14 + a11 * b15)
+  let g0_30 : ℂ := (a12 * b0 + a13 * b1 + a14 * b2 + a15 * b3)
+  let g0_31 : ℂ := (a12 * b4 + a13 * b5 + a14 * b6 + a15 * b7)
+  let g0_32 : ℂ := (a12 * b8 + a13 * b9 + a14 * b10 + a15 * b11)
+  let g0_33 : ℂ := (a12 * b12 + a13 * b13 + a14 * b14 + a15 * b15)
+  let g1_00 : ℂ := (a0 * b0 + a1 * b1 + a4 * b4 + a5 * b5)
+  let g1_01 : ℂ := (a0 * b2 + a1 * b3 + a4 * b6 + a5 * b7)
+  let g1_02 : ℂ := (a0 * b8 + a1 * b9 + a4 * b12 + a5 * b13)
+  let g1_03 : ℂ := (a0 * b10 + a1 * b11 + a4 * b14 + a5 * b15)
+  let g1_10 : ℂ := (a2 * b0 + a3 * b1 + a6 * b4 + a7 * b5)
+  let g1_11 : ℂ := (a2 * b2 + a3 * b3 + a6 * b6 + a7 * b7)
+  let g1_12 : ℂ := (a2 * b8 + a3 * b9 + a6 * b12 + a7 * b13)
+  let g1_13 : ℂ := (a2 * b10 + a3 * b11 + a6 * b14 + a7 * b15)
+  let g1_20 : ℂ := (a8 * b0 + a9 * b1 + a12 * b4 + a13 * b5)
+  let g1_21 : ℂ := (a8 * b2 + a9 * b3 + a12 * b6 + a13 * b7)
+  let g1_22 : ℂ := (a8 * b8 + a9 * b9 + a12 * b12 + a13 * b13)
+  let g1_23 : ℂ := (a8 * b10 + a9 * b11 + a12 * b14 + a13 * b15)
+  let g1_30 : ℂ := (a10 * b0 + a11 * b1 + a14 * b4 + a15 * b5)
+  let g1_31 : ℂ := (a10 * b2 + a11 * b3 + a14 * b6 + a15 * b7)
+  let g1_32 : ℂ := (a10 * b8 + a11 * b9 + a14 * b12 + a15 * b13)
+  let g1_33 : ℂ := (a10 * b10 + a11 * b11 + a14 * b14 + a15 * b15)
+  let g2_00 : ℂ := (a0 * b0 + a2 * b2 + a4 * b4 + a6 * b6)
+  let g2_01 : ℂ := (a0 * b1 + a2 * b3 + a4 * b5 + a6 * b7)
+  let g2_02 : ℂ := (a0 * b8 + a2 * b10 + a4 * b12 + a6 * b14)
+  let g2_03 : ℂ := (a0 * b9 + a2 * b11 + a4 * b13 + a6 * b15)
+  let g2_10 : ℂ := (a1 * b0 + a3 * b2 + a5 * b4 + a7 * b6)
+  let g2_11 : ℂ := (a1 * b1 + a3 * b3 + a5 * b5 + a7 * b7)
+  let g2_12 : ℂ := (a1 * b8 + a3 * b10 + a5 * b12 + a7 * b14)
+  let g2_13 : ℂ := (a1 * b9 + a3 * b11 + a5 * b13 + a7 * b15)
+  let g2_20 : ℂ := (a8 * b0 + a10 * b2 + a12 * b4 + a14 * b6)
+  let g2_21 : ℂ := (a8 * b1 + a10 * b3 + a12 * b5 + a14 * b7)
+  let g2_22 : ℂ := (a8 * b8 + a10 * b10 + a12 * b12 + a14 * b14)
+  let g2_23 : ℂ := (a8 * b9 + a10 * b11 + a12 * b13 + a14 * b15)
+  let g2_30 : ℂ := (a9 * b0 + a11 * b2 + a13 * b4 + a15 * b6)
+  let g2_31 : ℂ := (a9 * b1 + a11 * b3 + a13 * b5 + a15 * b7)
+  let g2_32 : ℂ := (a9 * b8 + a11 * b10 + a13 * b12 + a15 * b14)
+  let g2_33 : ℂ := (a9 * b9 + a11 * b11 + a13 * b13 + a15 * b15)
+  have hid : (2 * ((a0 * a15) + -(a1 * a14) + -(a2 * a13) + (a3 * a12) + -(a4 * a11) + (a5 * a10) + (a6 * a9) + -(a7 * a8))) * (2 * ((b0 * b15) + -(b1 * b14) + -(b2 * b13) + (b3 * b12) + -(b4 * b11) + (b5 * b10) + (b6 * b9) + -(b7 * b8))) =
+      2 * (g0_00 + g0_11 + g0_22 + g0_33) ^ 2 - 2 * (((g0_00 + g0_11) * (g0_00 + g0_11) + (g0_02 + g0_13) * (g0_20 + g0_31) + (g0_20 + g0_31) * (g0_02 + g0_13) + (g0_22 + g0_33) * (g0_22 + g0_33)) + ((g0_00 + g0_22) * (g0_00 + g0_22) + (g0_01 + g0_23) * (g0_10 + g0_32) + (g0_10 + g0_32) * (g0_01 + g0_23) + (g0_11 + g0_33) * (g0_11 + g0_33)) + ((g1_00 + g1_22) * (g1_00 + g1_22) + (g1_01 + g1_23) * (g1_10 + g1_32) + (g1_10 + g1_32) * (g1_01 + g1_23) + (g1_11 + g1_33) * (g1_11 + g1_33)) + ((g2_00 + g2_22) * (g2_00 + g2_22) + (g2_01 + g2_23) * (g2_10 + g2_32) + (g2_10 + g2_32) * (g2_01 + g2_23) + (g2_11 + g2_33) * (g2_11 + g2_33))) +
+        2 * ((g0_00 * g0_00 + g0_01 * g0_10 + g0_02 * g0_20 + g0_03 * g0_30 + g0_10 * g0_01 + g0_11 * g0_11 + g0_12 * g0_21 + g0_13 * g0_31 + g0_20 * g0_02 + g0_21 * g0_12 + g0_22 * g0_22 + g0_23 * g0_32 + g0_30 * g0_03 + g0_31 * g0_13 + g0_32 * g0_23 + g0_33 * g0_33) + (g1_00 * g1_00 + g1_01 * g1_10 + g1_02 * g1_20 + g1_03 * g1_30 + g1_10 * g1_01 + g1_11 * g1_11 + g1_12 * g1_21 + g1_13 * g1_31 + g1_20 * g1_02 + g1_21 * g1_12 + g1_22 * g1_22 + g1_23 * g1_32 + g1_30 * g1_03 + g1_31 * g1_13 + g1_32 * g1_23 + g1_33 * g1_33) + (g2_00 * g2_00 + g2_01 * g2_10 + g2_02 * g2_20 + g2_03 * g2_30 + g2_10 * g2_01 + g2_11 * g2_11 + g2_12 * g2_21 + g2_13 * g2_31 + g2_20 * g2_02 + g2_21 * g2_12 + g2_22 * g2_22 + g2_23 * g2_32 + g2_30 * g2_03 + g2_31 * g2_13 + g2_32 * g2_23 + g2_33 * g2_33)) := by
+    dsimp only [g0_00, g0_01, g0_02, g0_03, g0_10, g0_11, g0_12, g0_13, g0_20, g0_21, g0_22, g0_23, g0_30, g0_31, g0_32, g0_33,
+      g1_00, g1_01, g1_02, g1_03, g1_10, g1_11, g1_12, g1_13, g1_20, g1_21, g1_22, g1_23, g1_30, g1_31, g1_32, g1_33,
+      g2_00, g2_01, g2_02, g2_03, g2_10, g2_11, g2_12, g2_13, g2_20, g2_21, g2_22, g2_23, g2_30, g2_31, g2_32, g2_33]
+    ring
+  have hg0_00 : g0_00 = (1 / 4 : ℂ) := h_0_0_0
+  have hg0_01 : g0_01 = (0 : ℂ) := h_0_0_1
+  have hg0_02 : g0_02 = (0 : ℂ) := h_0_0_2
+  have hg0_03 : g0_03 = (0 : ℂ) := h_0_0_3
+  have hg0_10 : g0_10 = (0 : ℂ) := h_0_1_0
+  have hg0_11 : g0_11 = (1 / 4 : ℂ) := h_0_1_1
+  have hg0_12 : g0_12 = (0 : ℂ) := h_0_1_2
+  have hg0_13 : g0_13 = (0 : ℂ) := h_0_1_3
+  have hg0_20 : g0_20 = (0 : ℂ) := h_0_2_0
+  have hg0_21 : g0_21 = (0 : ℂ) := h_0_2_1
+  have hg0_22 : g0_22 = (1 / 4 : ℂ) := h_0_2_2
+  have hg0_23 : g0_23 = (0 : ℂ) := h_0_2_3
+  have hg0_30 : g0_30 = (0 : ℂ) := h_0_3_0
+  have hg0_31 : g0_31 = (0 : ℂ) := h_0_3_1
+  have hg0_32 : g0_32 = (0 : ℂ) := h_0_3_2
+  have hg0_33 : g0_33 = (1 / 4 : ℂ) := h_0_3_3
+  have hg1_00 : g1_00 = (1 / 4 : ℂ) := h_1_0_0
+  have hg1_01 : g1_01 = (0 : ℂ) := h_1_0_1
+  have hg1_02 : g1_02 = (0 : ℂ) := h_1_0_2
+  have hg1_03 : g1_03 = (0 : ℂ) := h_1_0_3
+  have hg1_10 : g1_10 = (0 : ℂ) := h_1_1_0
+  have hg1_11 : g1_11 = (1 / 4 : ℂ) := h_1_1_1
+  have hg1_12 : g1_12 = (0 : ℂ) := h_1_1_2
+  have hg1_13 : g1_13 = (0 : ℂ) := h_1_1_3
+  have hg1_20 : g1_20 = (0 : ℂ) := h_1_2_0
+  have hg1_21 : g1_21 = (0 : ℂ) := h_1_2_1
+  have hg1_22 : g1_22 = (1 / 4 : ℂ) := h_1_2_2
+  have hg1_23 : g1_23 = (0 : ℂ) := h_1_2_3
+  have hg1_30 : g1_30 = (0 : ℂ) := h_1_3_0
+  have hg1_31 : g1_31 = (0 : ℂ) := h_1_3_1
+  have hg1_32 : g1_32 = (0 : ℂ) := h_1_3_2
+  have hg1_33 : g1_33 = (1 / 4 : ℂ) := h_1_3_3
+  have hg2_00 : g2_00 = (1 / 4 : ℂ) := h_2_0_0
+  have hg2_01 : g2_01 = (0 : ℂ) := h_2_0_1
+  have hg2_02 : g2_02 = (0 : ℂ) := h_2_0_2
+  have hg2_03 : g2_03 = (0 : ℂ) := h_2_0_3
+  have hg2_10 : g2_10 = (0 : ℂ) := h_2_1_0
+  have hg2_11 : g2_11 = (1 / 4 : ℂ) := h_2_1_1
+  have hg2_12 : g2_12 = (0 : ℂ) := h_2_1_2
+  have hg2_13 : g2_13 = (0 : ℂ) := h_2_1_3
+  have hg2_20 : g2_20 = (0 : ℂ) := h_2_2_0
+  have hg2_21 : g2_21 = (0 : ℂ) := h_2_2_1
+  have hg2_22 : g2_22 = (1 / 4 : ℂ) := h_2_2_2
+  have hg2_23 : g2_23 = (0 : ℂ) := h_2_2_3
+  have hg2_30 : g2_30 = (0 : ℂ) := h_2_3_0
+  have hg2_31 : g2_31 = (0 : ℂ) := h_2_3_1
+  have hg2_32 : g2_32 = (0 : ℂ) := h_2_3_2
+  have hg2_33 : g2_33 = (1 / 4 : ℂ) := h_2_3_3
+  rw [hid, hg0_00, hg0_01, hg0_02, hg0_03, hg0_10, hg0_11, hg0_12, hg0_13, hg0_20, hg0_21, hg0_22, hg0_23, hg0_30, hg0_31, hg0_32, hg0_33, hg1_00, hg1_01, hg1_02, hg1_03, hg1_10, hg1_11, hg1_12, hg1_13, hg1_20, hg1_21, hg1_22, hg1_23, hg1_30, hg1_31, hg1_32, hg1_33, hg2_00, hg2_01, hg2_02, hg2_03, hg2_10, hg2_11, hg2_12, hg2_13, hg2_20, hg2_21, hg2_22, hg2_23, hg2_30, hg2_31, hg2_32, hg2_33]
+  norm_num
+
+def cfg2 (b0 b1 : Fin 2) : Config 2 2 :=
+  fun k => if k.1 = 0 then b0 else b1
+
+def cfg4 (b0 b1 b2 b3 : Fin 2) : Config 4 2 :=
+  fun k => if k.1 = 0 then b0 else if k.1 = 1 then b1 else if k.1 = 2 then b2 else b3
+
+lemma sum_config2 (f : Config (4 - 2) 2 → ℂ) :
+    (∑ z : Config (4 - 2) 2, f z) =
+      f (cfg2 0 0) + f (cfg2 0 1) + f (cfg2 1 0) + f (cfg2 1 1) := by
+  let e : (Fin 2 × Fin 2) ≃ Config (4 - 2) 2 :=
+    { toFun := fun p => cfg2 p.1 p.2
+      invFun := fun z => (z 0, z 1)
+      left_inv := fun ⟨a, b⟩ => by simp [cfg2]
+      right_inv := fun z => by funext k; fin_cases k <;> rfl }
+  rw [← e.sum_comp, Fintype.sum_prod_type]
+  simp only [Fin.sum_univ_two, e, Equiv.coe_fn_mk]
+  ring
+
+lemma perm0_combine (u0 u1 z0 z1 : Fin 2) :
+    permuteConfig (Equiv.refl (Fin 4))
+      (combineFirst (n := 4) (d := 2) 2 (by decide) (cfg2 u0 u1) (cfg2 z0 z1)) =
+      cfg4 u0 u1 z0 z1 := by
+  funext k; fin_cases k <;> rfl
+
+def perm1 : Equiv.Perm (Fin 4) :=
+  { toFun := fun k => if k.1 = 0 then 0 else if k.1 = 1 then 2 else if k.1 = 2 then 1 else 3
+    invFun := fun k => if k.1 = 0 then 0 else if k.1 = 1 then 2 else if k.1 = 2 then 1 else 3
+    left_inv := fun k => by fin_cases k <;> rfl
+    right_inv := fun k => by fin_cases k <;> rfl }
+
+def perm2 : Equiv.Perm (Fin 4) :=
+  { toFun := fun k => if k.1 = 0 then 0 else if k.1 = 1 then 2 else if k.1 = 2 then 3 else 1
+    invFun := fun k => if k.1 = 0 then 0 else if k.1 = 1 then 3 else if k.1 = 2 then 1 else 2
+    left_inv := fun k => by fin_cases k <;> rfl
+    right_inv := fun k => by fin_cases k <;> rfl }
+
+lemma perm1_combine (u0 u1 z0 z1 : Fin 2) :
+    permuteConfig perm1
+      (combineFirst (n := 4) (d := 2) 2 (by decide) (cfg2 u0 u1) (cfg2 z0 z1)) =
+      cfg4 u0 z0 u1 z1 := by
+  funext k; fin_cases k <;> rfl
+
+lemma perm2_combine (u0 u1 z0 z1 : Fin 2) :
+    permuteConfig perm2
+      (combineFirst (n := 4) (d := 2) 2 (by decide) (cfg2 u0 u1) (cfg2 z0 z1)) =
+      cfg4 u0 z0 z1 u1 := by
+  funext k; fin_cases k <;> rfl
+
+lemma cfg2_eq_iff (a0 a1 b0 b1 : Fin 2) : cfg2 a0 a1 = cfg2 b0 b1 ↔ (a0 = b0 ∧ a1 = b1) := by
+  constructor
+  · intro h; exact ⟨congrArg (fun f => f 0) h, congrArg (fun f => f 1) h⟩
+  · rintro ⟨rfl, rfl⟩; rfl
+
+lemma mm_diag (u0 u1 : Fin 2) : maximallyMixed 2 2 (cfg2 u0 u1) (cfg2 u0 u1) = (1 / 4 : ℂ) := by
+  simp [maximallyMixed]
+
+lemma mm_off {u0 u1 v0 v1 : Fin 2} (h : ¬(u0 = v0 ∧ u1 = v1)) :
+    maximallyMixed 2 2 (cfg2 u0 u1) (cfg2 v0 v1) = 0 := by
+  have hc : cfg2 u0 u1 ≠ cfg2 v0 v1 := mt (cfg2_eq_iff u0 u1 v0 v1).1 h
+  simp [maximallyMixed, hc]
+
+lemma extract_red0_diag (ψ : StateVector 4 2)
+    (h : HasMaximallyMixedFirstReduction (n := 4) (d := 2) 2 (by decide) (permuteState (Equiv.refl (Fin 4)) ψ))
+    (u0 u1 : Fin 2) :
+    ψ (cfg4 u0 u1 0 0) * star (ψ (cfg4 u0 u1 0 0)) +
+      ψ (cfg4 u0 u1 0 1) * star (ψ (cfg4 u0 u1 0 1)) +
+      ψ (cfg4 u0 u1 1 0) * star (ψ (cfg4 u0 u1 1 0)) +
+      ψ (cfg4 u0 u1 1 1) * star (ψ (cfg4 u0 u1 1 1)) = (1 / 4 : ℂ) := by
+  have heq := congrArg (fun M => M (cfg2 u0 u1) (cfg2 u0 u1)) h
+  rw [reducedDensityFirst, sum_config2] at heq
+  simp only [permuteState_apply, perm0_combine] at heq
+  exact heq.trans (mm_diag u0 u1)
+
+lemma extract_red0_off (ψ : StateVector 4 2)
+    (h : HasMaximallyMixedFirstReduction (n := 4) (d := 2) 2 (by decide) (permuteState (Equiv.refl (Fin 4)) ψ))
+    (u0 u1 v0 v1 : Fin 2) (hne : ¬(u0 = v0 ∧ u1 = v1)) :
+    ψ (cfg4 u0 u1 0 0) * star (ψ (cfg4 v0 v1 0 0)) +
+      ψ (cfg4 u0 u1 0 1) * star (ψ (cfg4 v0 v1 0 1)) +
+      ψ (cfg4 u0 u1 1 0) * star (ψ (cfg4 v0 v1 1 0)) +
+      ψ (cfg4 u0 u1 1 1) * star (ψ (cfg4 v0 v1 1 1)) = 0 := by
+  have heq := congrArg (fun M => M (cfg2 u0 u1) (cfg2 v0 v1)) h
+  rw [reducedDensityFirst, sum_config2] at heq
+  simp only [permuteState_apply, perm0_combine] at heq
+  exact heq.trans (mm_off hne)
+
+lemma extract_red1_diag (ψ : StateVector 4 2)
+    (h : HasMaximallyMixedFirstReduction (n := 4) (d := 2) 2 (by decide) (permuteState perm1 ψ))
+    (u0 u1 : Fin 2) :
+    ψ (cfg4 u0 0 u1 0) * star (ψ (cfg4 u0 0 u1 0)) +
+      ψ (cfg4 u0 0 u1 1) * star (ψ (cfg4 u0 0 u1 1)) +
+      ψ (cfg4 u0 1 u1 0) * star (ψ (cfg4 u0 1 u1 0)) +
+      ψ (cfg4 u0 1 u1 1) * star (ψ (cfg4 u0 1 u1 1)) = (1 / 4 : ℂ) := by
+  have heq := congrArg (fun M => M (cfg2 u0 u1) (cfg2 u0 u1)) h
+  rw [reducedDensityFirst, sum_config2] at heq
+  simp only [permuteState_apply, perm1_combine] at heq
+  exact heq.trans (mm_diag u0 u1)
+
+lemma extract_red1_off (ψ : StateVector 4 2)
+    (h : HasMaximallyMixedFirstReduction (n := 4) (d := 2) 2 (by decide) (permuteState perm1 ψ))
+    (u0 u1 v0 v1 : Fin 2) (hne : ¬(u0 = v0 ∧ u1 = v1)) :
+    ψ (cfg4 u0 0 u1 0) * star (ψ (cfg4 v0 0 v1 0)) +
+      ψ (cfg4 u0 0 u1 1) * star (ψ (cfg4 v0 0 v1 1)) +
+      ψ (cfg4 u0 1 u1 0) * star (ψ (cfg4 v0 1 v1 0)) +
+      ψ (cfg4 u0 1 u1 1) * star (ψ (cfg4 v0 1 v1 1)) = 0 := by
+  have heq := congrArg (fun M => M (cfg2 u0 u1) (cfg2 v0 v1)) h
+  rw [reducedDensityFirst, sum_config2] at heq
+  simp only [permuteState_apply, perm1_combine] at heq
+  exact heq.trans (mm_off hne)
+
+lemma extract_red2_diag (ψ : StateVector 4 2)
+    (h : HasMaximallyMixedFirstReduction (n := 4) (d := 2) 2 (by decide) (permuteState perm2 ψ))
+    (u0 u1 : Fin 2) :
+    ψ (cfg4 u0 0 0 u1) * star (ψ (cfg4 u0 0 0 u1)) +
+      ψ (cfg4 u0 0 1 u1) * star (ψ (cfg4 u0 0 1 u1)) +
+      ψ (cfg4 u0 1 0 u1) * star (ψ (cfg4 u0 1 0 u1)) +
+      ψ (cfg4 u0 1 1 u1) * star (ψ (cfg4 u0 1 1 u1)) = (1 / 4 : ℂ) := by
+  have heq := congrArg (fun M => M (cfg2 u0 u1) (cfg2 u0 u1)) h
+  rw [reducedDensityFirst, sum_config2] at heq
+  simp only [permuteState_apply, perm2_combine] at heq
+  exact heq.trans (mm_diag u0 u1)
+
+lemma extract_red2_off (ψ : StateVector 4 2)
+    (h : HasMaximallyMixedFirstReduction (n := 4) (d := 2) 2 (by decide) (permuteState perm2 ψ))
+    (u0 u1 v0 v1 : Fin 2) (hne : ¬(u0 = v0 ∧ u1 = v1)) :
+    ψ (cfg4 u0 0 0 u1) * star (ψ (cfg4 v0 0 0 v1)) +
+      ψ (cfg4 u0 0 1 u1) * star (ψ (cfg4 v0 0 1 v1)) +
+      ψ (cfg4 u0 1 0 u1) * star (ψ (cfg4 v0 1 0 v1)) +
+      ψ (cfg4 u0 1 1 u1) * star (ψ (cfg4 v0 1 1 v1)) = 0 := by
+  have heq := congrArg (fun M => M (cfg2 u0 u1) (cfg2 v0 v1)) h
+  rw [reducedDensityFirst, sum_config2] at heq
+  simp only [permuteState_apply, perm2_combine] at heq
+  exact heq.trans (mm_off hne)
+
 set_option linter.style.formal_proof_palomar false in
 /-- Source-backed benchmark statement: no $\mathrm{AME}(4,2)$ state exists; see Higuchi--Sudbery (2000) and the OQP page. -/
 @[category research solved, AMS 5 15 81 94, formal_proof using lean4 at
 "https://github.com/zblore/fc-ame-4-2/blob/201550986844ea1e7fff36dc48681ca8b3c1600b/AME42/FormalTarget.lean#L26-L33"]
 theorem ame_4_2_not_exists : ¬ ExistsAME 4 2 := by
-  sorry
+  rintro ⟨ψ, hAME⟩
+  have hr0 := hAME.2 (Equiv.refl (Fin 4))
+  have hr1 := hAME.2 perm1
+  have hr2 := hAME.2 perm2
+  have hprod := rains_complex_shadow_eval (ψ (cfg4 0 0 0 0)) (ψ (cfg4 0 0 0 1)) (ψ (cfg4 0 0 1 0)) (ψ (cfg4 0 0 1 1)) (ψ (cfg4 0 1 0 0)) (ψ (cfg4 0 1 0 1)) (ψ (cfg4 0 1 1 0)) (ψ (cfg4 0 1 1 1)) (ψ (cfg4 1 0 0 0)) (ψ (cfg4 1 0 0 1)) (ψ (cfg4 1 0 1 0)) (ψ (cfg4 1 0 1 1)) (ψ (cfg4 1 1 0 0)) (ψ (cfg4 1 1 0 1)) (ψ (cfg4 1 1 1 0)) (ψ (cfg4 1 1 1 1)) (star (ψ (cfg4 0 0 0 0))) (star (ψ (cfg4 0 0 0 1))) (star (ψ (cfg4 0 0 1 0))) (star (ψ (cfg4 0 0 1 1))) (star (ψ (cfg4 0 1 0 0))) (star (ψ (cfg4 0 1 0 1))) (star (ψ (cfg4 0 1 1 0))) (star (ψ (cfg4 0 1 1 1))) (star (ψ (cfg4 1 0 0 0))) (star (ψ (cfg4 1 0 0 1))) (star (ψ (cfg4 1 0 1 0))) (star (ψ (cfg4 1 0 1 1))) (star (ψ (cfg4 1 1 0 0))) (star (ψ (cfg4 1 1 0 1))) (star (ψ (cfg4 1 1 1 0))) (star (ψ (cfg4 1 1 1 1))) (extract_red0_diag ψ hr0 0 0) (extract_red0_off ψ hr0 0 0 0 1 (by decide)) (extract_red0_off ψ hr0 0 0 1 0 (by decide)) (extract_red0_off ψ hr0 0 0 1 1 (by decide)) (extract_red0_off ψ hr0 0 1 0 0 (by decide)) (extract_red0_diag ψ hr0 0 1) (extract_red0_off ψ hr0 0 1 1 0 (by decide)) (extract_red0_off ψ hr0 0 1 1 1 (by decide)) (extract_red0_off ψ hr0 1 0 0 0 (by decide)) (extract_red0_off ψ hr0 1 0 0 1 (by decide)) (extract_red0_diag ψ hr0 1 0) (extract_red0_off ψ hr0 1 0 1 1 (by decide)) (extract_red0_off ψ hr0 1 1 0 0 (by decide)) (extract_red0_off ψ hr0 1 1 0 1 (by decide)) (extract_red0_off ψ hr0 1 1 1 0 (by decide)) (extract_red0_diag ψ hr0 1 1) (extract_red1_diag ψ hr1 0 0) (extract_red1_off ψ hr1 0 0 0 1 (by decide)) (extract_red1_off ψ hr1 0 0 1 0 (by decide)) (extract_red1_off ψ hr1 0 0 1 1 (by decide)) (extract_red1_off ψ hr1 0 1 0 0 (by decide)) (extract_red1_diag ψ hr1 0 1) (extract_red1_off ψ hr1 0 1 1 0 (by decide)) (extract_red1_off ψ hr1 0 1 1 1 (by decide)) (extract_red1_off ψ hr1 1 0 0 0 (by decide)) (extract_red1_off ψ hr1 1 0 0 1 (by decide)) (extract_red1_diag ψ hr1 1 0) (extract_red1_off ψ hr1 1 0 1 1 (by decide)) (extract_red1_off ψ hr1 1 1 0 0 (by decide)) (extract_red1_off ψ hr1 1 1 0 1 (by decide)) (extract_red1_off ψ hr1 1 1 1 0 (by decide)) (extract_red1_diag ψ hr1 1 1) (extract_red2_diag ψ hr2 0 0) (extract_red2_off ψ hr2 0 0 0 1 (by decide)) (extract_red2_off ψ hr2 0 0 1 0 (by decide)) (extract_red2_off ψ hr2 0 0 1 1 (by decide)) (extract_red2_off ψ hr2 0 1 0 0 (by decide)) (extract_red2_diag ψ hr2 0 1) (extract_red2_off ψ hr2 0 1 1 0 (by decide)) (extract_red2_off ψ hr2 0 1 1 1 (by decide)) (extract_red2_off ψ hr2 1 0 0 0 (by decide)) (extract_red2_off ψ hr2 1 0 0 1 (by decide)) (extract_red2_diag ψ hr2 1 0) (extract_red2_off ψ hr2 1 0 1 1 (by decide)) (extract_red2_off ψ hr2 1 1 0 0 (by decide)) (extract_red2_off ψ hr2 1 1 0 1 (by decide)) (extract_red2_off ψ hr2 1 1 1 0 (by decide)) (extract_red2_diag ψ hr2 1 1)
+  let Z : ℂ := 2 * (
+    (ψ (cfg4 0 0 0 0) * ψ (cfg4 1 1 1 1)) +
+    -(ψ (cfg4 0 0 0 1) * ψ (cfg4 1 1 1 0)) +
+    -(ψ (cfg4 0 0 1 0) * ψ (cfg4 1 1 0 1)) +
+    (ψ (cfg4 0 0 1 1) * ψ (cfg4 1 1 0 0)) +
+    -(ψ (cfg4 0 1 0 0) * ψ (cfg4 1 0 1 1)) +
+    (ψ (cfg4 0 1 0 1) * ψ (cfg4 1 0 1 0)) +
+    (ψ (cfg4 0 1 1 0) * ψ (cfg4 1 0 0 1)) +
+    -(ψ (cfg4 0 1 1 1) * ψ (cfg4 1 0 0 0)))
+  have hstarZ : star Z = 2 * (
+    (star (ψ (cfg4 0 0 0 0)) * star (ψ (cfg4 1 1 1 1))) +
+    -(star (ψ (cfg4 0 0 0 1)) * star (ψ (cfg4 1 1 1 0))) +
+    -(star (ψ (cfg4 0 0 1 0)) * star (ψ (cfg4 1 1 0 1))) +
+    (star (ψ (cfg4 0 0 1 1)) * star (ψ (cfg4 1 1 0 0))) +
+    -(star (ψ (cfg4 0 1 0 0)) * star (ψ (cfg4 1 0 1 1))) +
+    (star (ψ (cfg4 0 1 0 1)) * star (ψ (cfg4 1 0 1 0))) +
+    (star (ψ (cfg4 0 1 1 0)) * star (ψ (cfg4 1 0 0 1))) +
+    -(star (ψ (cfg4 0 1 1 1)) * star (ψ (cfg4 1 0 0 0)))) := by
+    change star (2 * (
+    (ψ (cfg4 0 0 0 0) * ψ (cfg4 1 1 1 1)) +
+    -(ψ (cfg4 0 0 0 1) * ψ (cfg4 1 1 1 0)) +
+    -(ψ (cfg4 0 0 1 0) * ψ (cfg4 1 1 0 1)) +
+    (ψ (cfg4 0 0 1 1) * ψ (cfg4 1 1 0 0)) +
+    -(ψ (cfg4 0 1 0 0) * ψ (cfg4 1 0 1 1)) +
+    (ψ (cfg4 0 1 0 1) * ψ (cfg4 1 0 1 0)) +
+    (ψ (cfg4 0 1 1 0) * ψ (cfg4 1 0 0 1)) +
+    -(ψ (cfg4 0 1 1 1) * ψ (cfg4 1 0 0 0)))) = _
+    simp only [star_mul, star_add, star_neg, star_ofNat]
+    ring
+  have hZ : Z * star Z = (-(1 / 2) : ℂ) := by
+    rw [hstarZ]
+    exact hprod
+  have hre0 : 0 ≤ (Z * star Z).re := by
+    have : Z * star Z = (Complex.normSq Z : ℂ) := Complex.mul_conj Z
+    rw [this, Complex.ofReal_re]
+    exact Complex.normSq_nonneg Z
+  have hre_neg : (Z * star Z).re = -(1 / 2 : ℝ) := by
+    rw [hZ]
+    norm_num
+  linarith
 
 /-- Source-backed benchmark statement: no $\mathrm{AME}(7,2)$ state exists; see Huber--Gühne--Siewert (2017) and the OQP page. -/
 @[category research solved, AMS 5 15 81 94, formal_proof using lean4 at
@@ -759,12 +1045,288 @@ with power-of-two constructions and the product property, this covers every `d �
 theorem ame_7_exists_iff (d : ℕ) (hd : 2 ≤ d) : ExistsAME 7 d ↔ 3 ≤ d := by
   sorry
 
+def toZMod {d : ℕ} (a : Fin d) : ZMod d := (a.1 : ZMod d)
+
+def ofZMod {d : ℕ} [NeZero d] (z : ZMod d) : Fin d := ⟨z.val, ZMod.val_lt z⟩
+
+lemma ofZMod_toZMod {d : ℕ} [NeZero d] (a : Fin d) : ofZMod (toZMod a) = a := by
+  apply Fin.ext
+  simpa [ofZMod, toZMod] using ZMod.val_natCast_of_lt a.2
+
+lemma toZMod_ofZMod {d : ℕ} [NeZero d] (z : ZMod d) : toZMod (ofZMod (d := d) z) = z := by
+  simp [toZMod, ofZMod]
+
+lemma toZMod_injective {d : ℕ} [NeZero d] : Function.Injective (@toZMod d) := by
+  intro a b h
+  have := congrArg (@ofZMod d _) h
+  simpa [ofZMod_toZMod] using this
+
+def invTwo (d : ℕ) : ZMod d := (((d + 1) / 2 : ℕ) : ZMod d)
+
+lemma two_mul_invTwo {d : ℕ} (hodd : Odd d) : (2 : ZMod d) * invTwo d = 1 := by
+  rcases hodd with ⟨k, rfl⟩
+  have hk : (2 * k + 1 + 1) / 2 = k + 1 := by omega
+  unfold invTwo
+  rw [hk]
+  calc
+    (2 : ZMod (2 * k + 1)) * ((k + 1 : ℕ) : ZMod (2 * k + 1))
+        = ((2 * k + 1 : ℕ) : ZMod (2 * k + 1)) + 1 := by push_cast; ring
+    _ = 1 := by simp
+
+def mdsCoord {d : ℕ} (i : Fin 4) (ab : ZMod d × ZMod d) : ZMod d :=
+  if i.1 = 0 then ab.1
+  else if i.1 = 1 then ab.2
+  else if i.1 = 2 then ab.1 + ab.2
+  else ab.1 + 2 * ab.2
+
+def mdsSolve (d : ℕ) (i j : Fin 4) (u v : ZMod d) : ZMod d × ZMod d :=
+  if i.1 = 0 then
+    if j.1 = 1 then (u, v)
+    else if j.1 = 2 then (u, v - u)
+    else (u, invTwo d * (v - u))
+  else if i.1 = 1 then
+    if j.1 = 0 then (v, u)
+    else if j.1 = 2 then (v - u, u)
+    else (v - 2 * u, u)
+  else if i.1 = 2 then
+    if j.1 = 0 then (v, u - v)
+    else if j.1 = 1 then (u - v, v)
+    else (2 * u - v, v - u)
+  else
+    if j.1 = 0 then (v, invTwo d * (u - v))
+    else if j.1 = 1 then (u - 2 * v, v)
+    else (2 * v - u, u - v)
+
+lemma mdsCoord_eq_iff_mdsSolve {d : ℕ} (hodd : Odd d) {i j : Fin 4} (hij : i ≠ j)
+    (ab : ZMod d × ZMod d) (u v : ZMod d) :
+    (mdsCoord i ab = u ∧ mdsCoord j ab = v) ↔ ab = mdsSolve d i j u v := by
+  have h2 : (2 : ZMod d) * invTwo d = 1 := two_mul_invTwo hodd
+  have h2' : invTwo d * (2 : ZMod d) = 1 := by rw [mul_comm, h2]
+  rcases ab with ⟨a, b⟩
+  fin_cases i <;> fin_cases j <;> try exact False.elim (hij rfl)
+  all_goals dsimp [mdsCoord, mdsSolve]; rw [Prod.mk.injEq]
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨hu, by rw [← hv, ← hu]; ring⟩
+    · rintro ⟨ha, hb⟩; subst ha; subst hb; exact ⟨rfl, by ring⟩
+  · constructor
+    · rintro ⟨hu, hv⟩; refine ⟨hu, ?_⟩
+      calc b = (invTwo d * 2) * b := by rw [h2', one_mul]
+        _ = invTwo d * ((a + 2 * b) - a) := by ring
+        _ = invTwo d * (v - u) := by rw [hv, hu]
+    · rintro ⟨ha, hb⟩; refine ⟨ha, ?_⟩
+      rw [ha, hb]
+      calc u + 2 * (invTwo d * (v - u)) = u + ((2 : ZMod d) * invTwo d) * (v - u) := by ring
+        _ = v := by rw [h2]; ring
+  · exact and_comm
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨by rw [← hv, ← hu]; ring, hu⟩
+    · rintro ⟨ha, hb⟩; subst hb; subst ha; exact ⟨rfl, by ring⟩
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨by rw [← hv, ← hu]; ring, hu⟩
+    · rintro ⟨ha, hb⟩; subst hb; subst ha; exact ⟨rfl, by ring⟩
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨hv, by rw [← hu, ← hv]; ring⟩
+    · rintro ⟨ha, hb⟩; subst ha; subst hb; exact ⟨by ring, rfl⟩
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨by rw [← hu, ← hv]; ring, hv⟩
+    · rintro ⟨ha, hb⟩; subst hb; subst ha; exact ⟨by ring, rfl⟩
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨by rw [← hu, ← hv]; ring, by rw [← hv, ← hu]; ring⟩
+    · rintro ⟨ha, hb⟩; subst ha; subst hb; exact ⟨by ring, by ring⟩
+  · constructor
+    · rintro ⟨hu, hv⟩; refine ⟨hv, ?_⟩
+      calc b = (invTwo d * 2) * b := by rw [h2', one_mul]
+        _ = invTwo d * ((a + 2 * b) - a) := by ring
+        _ = invTwo d * (u - v) := by rw [hu, hv]
+    · rintro ⟨ha, hb⟩; refine ⟨?_, ha.symm ▸ rfl⟩
+      rw [ha, hb]
+      calc v + 2 * (invTwo d * (u - v)) = v + ((2 : ZMod d) * invTwo d) * (u - v) := by ring
+        _ = u := by rw [h2]; ring
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨by rw [← hu, ← hv]; ring, hv⟩
+    · rintro ⟨ha, hb⟩; subst hb; subst ha; exact ⟨by ring, rfl⟩
+  · constructor
+    · rintro ⟨hu, hv⟩; exact ⟨by rw [← hv, ← hu]; ring, by rw [← hu, ← hv]; ring⟩
+    · rintro ⟨ha, hb⟩; subst ha; subst hb; exact ⟨by ring, by ring⟩
+
+def IsMdsConfig {d : ℕ} [NeZero d] (x : Config 4 d) : Prop :=
+  toZMod (x 2) = toZMod (x 0) + toZMod (x 1) ∧
+    toZMod (x 3) = toZMod (x 0) + 2 * toZMod (x 1)
+
+def mdsConfig {d : ℕ} [NeZero d] (ab : Fin d × Fin d) : Config 4 d :=
+  fun i => ofZMod (mdsCoord i (toZMod ab.1, toZMod ab.2))
+
+lemma isMdsConfig_iff_exists_ab {d : ℕ} [NeZero d] (x : Config 4 d) :
+    IsMdsConfig x ↔ ∃ ab : ZMod d × ZMod d, ∀ i : Fin 4, toZMod (x i) = mdsCoord i ab := by
+  constructor
+  · rintro ⟨h2, h3⟩
+    refine ⟨(toZMod (x 0), toZMod (x 1)), ?_⟩
+    intro i
+    fin_cases i <;> simp [mdsCoord, h2, h3]
+  · rintro ⟨⟨a, b⟩, hx⟩
+    have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3
+    dsimp [mdsCoord] at h0 h1 h2 h3
+    exact ⟨by rw [h2, h0, h1], by rw [h3, h0, h1]⟩
+
+lemma isMdsConfig_iff_mdsConfig {d : ℕ} [NeZero d] (x : Config 4 d) :
+    IsMdsConfig x ↔ ∃ ab : Fin d × Fin d, x = mdsConfig ab := by
+  constructor
+  · rintro ⟨h2, h3⟩
+    refine ⟨(x 0, x 1), ?_⟩
+    funext i
+    apply toZMod_injective
+    rw [mdsConfig, toZMod_ofZMod]
+    fin_cases i <;> simp [mdsCoord, h2, h3]
+  · rintro ⟨ab, rfl⟩
+    simp [IsMdsConfig, mdsConfig, toZMod_ofZMod, mdsCoord]
+
+lemma mdsConfig_injective {d : ℕ} [NeZero d] : Function.Injective (@mdsConfig d _) := by
+  intro ab₁ ab₂ h
+  have h0 := congrArg (fun f => f 0) h
+  have h1 := congrArg (fun f => f 1) h
+  simp [mdsConfig, mdsCoord, ofZMod_toZMod] at h0 h1
+  exact Prod.ext h0 h1
+
+noncomputable def mdsState (d : ℕ) [NeZero d] : StateVector 4 d :=
+  mkStateVector fun x =>
+    letI := Classical.decPred (@IsMdsConfig d _)
+    if IsMdsConfig x then ((d : ℂ)⁻¹) else 0
+
+lemma mdsState_isNormalized {d : ℕ} [NeZero d] (hd : 1 ≤ d) :
+    IsNormalized (mdsState d) := by
+  classical
+  let S : Finset (Config 4 d) := Finset.univ.filter (@IsMdsConfig d _)
+  have hS : S = Finset.image (@mdsConfig d _) Finset.univ := by
+    ext x
+    simp [S, isMdsConfig_iff_mdsConfig, eq_comm]
+  have hcard : S.card = d ^ 2 := by
+    rw [hS, Finset.card_image_of_injective _ mdsConfig_injective]
+    simp [pow_two]
+  have hd0 : (d : ℝ) ≠ 0 := by exact_mod_cast (show d ≠ 0 by omega)
+  have hnorm_sq : ‖mdsState d‖ ^ 2 = 1 := by
+    calc
+      ‖mdsState d‖ ^ 2
+          = ∑ x : Config 4 d, ‖mdsState d x‖ ^ 2 := by
+              simpa using EuclideanSpace.norm_sq_eq (mdsState d)
+      _ = ∑ x : Config 4 d, if IsMdsConfig x then ‖((d : ℂ)⁻¹)‖ ^ 2 else 0 := by
+            refine Finset.sum_congr rfl fun x _ => ?_
+            by_cases hx : IsMdsConfig x <;> simp [mdsState, hx]
+      _ = (S.card : ℝ) * ‖((d : ℂ)⁻¹)‖ ^ 2 := by
+            rw [← Finset.sum_filter]
+            simp [S, Finset.sum_const, nsmul_eq_mul]
+      _ = ((d ^ 2 : ℕ) : ℝ) * (((d : ℝ)⁻¹) ^ 2) := by
+            rw [hcard]
+            congr 1
+            simp
+      _ = 1 := by
+            push_cast
+            field_simp [hd0]
+  exact (isNormalized_iff_norm_sq_eq_one (mdsState d)).2 hnorm_sq
+
+def mdsCompletion (d : ℕ) [NeZero d] (π : Equiv.Perm (Fin 4)) (u : Config 2 d) : Config (4 - 2) d :=
+  let ab := mdsSolve d (π.symm 0) (π.symm 1) (toZMod (u 0)) (toZMod (u 1))
+  fun k => ofZMod (mdsCoord (π.symm (rightIndex (m := 2) (n := 4) (by decide) k)) ab)
+
+theorem ame_4_odd_exists {d : ℕ} (hd : 3 ≤ d) (hodd : Odd d) : ExistsAME 4 d := by
+  classical
+  have : NeZero d := ⟨by omega⟩
+  refine ⟨mdsState d, mdsState_isNormalized (by omega), ?_⟩
+  intro π
+  change HasMaximallyMixedFirstReduction 2 _ (permuteState π (mdsState d))
+  apply hasMaximallyMixedFirstReduction_of_completion
+    (n := 4) (d := d) (m := 2) (hm := by decide)
+    (ψ := permuteState π (mdsState d))
+    (completion := mdsCompletion d π)
+    (coeff := ((d : ℂ)⁻¹))
+  · intro u z
+    rw [permuteState_apply]
+    dsimp [mdsState]
+    have hiff : IsMdsConfig (permuteConfig π (combineFirst (n := 4) (d := d) 2 (by decide) u z)) ↔
+        z = mdsCompletion d π u := by
+      rw [isMdsConfig_iff_exists_ab]
+      have h01 : π.symm 0 ≠ π.symm 1 := fun h => by
+        have := π.symm.injective h; norm_num at this
+      have hcomb0 : permuteConfig π (combineFirst 2 (by decide) u z) (π.symm 0) = u 0 := by
+        simp [permuteConfig, combineFirst]
+      have hcomb1 : permuteConfig π (combineFirst 2 (by decide) u z) (π.symm 1) = u 1 := by
+        simp [permuteConfig, combineFirst]
+      constructor
+      · rintro ⟨ab, hab⟩
+        have hab_eq : ab = mdsSolve d (π.symm 0) (π.symm 1) (toZMod (u 0)) (toZMod (u 1)) := by
+          refine (mdsCoord_eq_iff_mdsSolve hodd h01 ab (toZMod (u 0)) (toZMod (u 1))).1 ⟨?_, ?_⟩
+          · rw [← hab (π.symm 0), hcomb0]
+          · rw [← hab (π.symm 1), hcomb1]
+        funext k
+        apply toZMod_injective
+        rw [mdsCompletion, toZMod_ofZMod, ← hab_eq, ← hab]
+        simp [permuteConfig, combineFirst_rightIndex]
+      · intro hz
+        let ab0 := mdsSolve d (π.symm 0) (π.symm 1) (toZMod (u 0)) (toZMod (u 1))
+        have h01_eq := (mdsCoord_eq_iff_mdsSolve hodd h01 ab0 (toZMod (u 0)) (toZMod (u 1))).2 rfl
+        refine ⟨ab0, fun i => ?_⟩
+        have hπcases : π i = 0 ∨ π i = 1 ∨ π i = 2 ∨ π i = 3 := by
+          have hlt := (π i).2
+          have hv : (π i).1 = 0 ∨ (π i).1 = 1 ∨ (π i).1 = 2 ∨ (π i).1 = 3 := by omega
+          rcases hv with h0 | h1 | h2 | h3
+          · left; exact Fin.ext h0
+          · right; left; exact Fin.ext h1
+          · right; right; left; exact Fin.ext h2
+          · right; right; right; exact Fin.ext h3
+        rcases hπcases with hπ | hπ | hπ | hπ
+        · have hi' : i = π.symm 0 := by simpa using congrArg π.symm hπ
+          subst hi'; rw [hcomb0, h01_eq.1]
+        · have hi' : i = π.symm 1 := by simpa using congrArg π.symm hπ
+          subst hi'; rw [hcomb1, h01_eq.2]
+        · have hi' : i = π.symm (rightIndex (m := 2) (n := 4) (by decide) 0) := by
+            simpa [rightIndex] using congrArg π.symm hπ
+          subst hi'
+          have hzk := congrArg (fun f => toZMod (f 0)) hz
+          simpa [permuteConfig, combineFirst_rightIndex, mdsCompletion, toZMod_ofZMod] using hzk
+        · have hi' : i = π.symm (rightIndex (m := 2) (n := 4) (by decide) 1) := by
+            simpa [rightIndex] using congrArg π.symm hπ
+          subst hi'
+          have hzk := congrArg (fun f => toZMod (f 1)) hz
+          simpa [permuteConfig, combineFirst_rightIndex, mdsCompletion, toZMod_ofZMod] using hzk
+    by_cases hz : z = mdsCompletion d π u
+    · subst hz
+      have hm : IsMdsConfig (permuteConfig π (combineFirst 2 (by decide) u (mdsCompletion d π u))) := hiff.2 rfl
+      simp [hm]
+    · have hm : ¬ IsMdsConfig (permuteConfig π (combineFirst 2 (by decide) u z)) := mt hiff.1 hz
+      simp [hz, hm]
+  · intro u u' hu
+    have h01 : π.symm 0 ≠ π.symm 1 := fun h => by have := π.symm.injective h; norm_num at this
+    have h23 : π.symm 2 ≠ π.symm 3 := fun h => by have := π.symm.injective h; norm_num at this
+    let ab := mdsSolve d (π.symm 0) (π.symm 1) (toZMod (u 0)) (toZMod (u 1))
+    let ab' := mdsSolve d (π.symm 0) (π.symm 1) (toZMod (u' 0)) (toZMod (u' 1))
+    have hk0 : mdsCoord (π.symm 2) ab = mdsCoord (π.symm 2) ab' := by
+      have h := congrArg (fun f => toZMod (f 0)) hu
+      simpa [mdsCompletion, rightIndex, toZMod_ofZMod] using h
+    have hk1 : mdsCoord (π.symm 3) ab = mdsCoord (π.symm 3) ab' := by
+      have h := congrArg (fun f => toZMod (f 1)) hu
+      simpa [mdsCompletion, rightIndex, toZMod_ofZMod] using h
+    have hab_eq : ab = ab' := by
+      have hA := (mdsCoord_eq_iff_mdsSolve hodd h23 ab (mdsCoord (π.symm 2) ab') (mdsCoord (π.symm 3) ab')).1 ⟨hk0, hk1⟩
+      have hB := (mdsCoord_eq_iff_mdsSolve hodd h23 ab' (mdsCoord (π.symm 2) ab') (mdsCoord (π.symm 3) ab')).1 ⟨rfl, rfl⟩
+      exact hA.trans hB.symm
+    have hu_eq := (mdsCoord_eq_iff_mdsSolve hodd h01 ab (toZMod (u 0)) (toZMod (u 1))).2 rfl
+    have hu'_eq := (mdsCoord_eq_iff_mdsSolve hodd h01 ab' (toZMod (u' 0)) (toZMod (u' 1))).2 rfl
+    rw [hab_eq] at hu_eq
+    funext k
+    apply toZMod_injective
+    fin_cases k
+    · exact hu_eq.1.symm.trans hu'_eq.1
+    · exact hu_eq.2.symm.trans hu'_eq.2
+  · rw [card_config]
+    push_cast
+    simp [star_inv₀]
+    ring
+
 set_option linter.style.formal_proof_palomar false in
 /-- Source-backed benchmark statement: an $\mathrm{AME}(4,3)$ state exists; see Helwig et al. (2012) and Goyeneche et al. (2015). -/
 @[category research solved, AMS 5 15 81 94, formal_proof using lean4 at
 "https://github.com/AllenGrahamHart/FormalConjectures-Bench/blob/8fb9479e9cbfde68d6990ed008b24c883cbd2750/formalizations/openquantum35_ame43/OpenQuantum35AME43Formalization.lean#L333"]
-theorem ame_4_3_exists : ExistsAME 4 3 := by
-  sorry
+theorem ame_4_3_exists : ExistsAME 4 3 :=
+  ame_4_odd_exists (by decide) ⟨1, rfl⟩
 
 set_option linter.style.formal_proof_palomar false in
 /-- Source-backed benchmark statement: an $\mathrm{AME}(4,6)$ state exists; see Rather et al. (2022). -/
