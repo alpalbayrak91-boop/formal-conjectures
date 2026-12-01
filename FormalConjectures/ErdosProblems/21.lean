@@ -2168,4 +2168,194 @@ theorem card_twelve_five_vertex_le_nineteen {F : Finset (Finset ℕ)}
       ⟨Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩, hvd4⟩, hvA⟩⟩
   exact not_hitsAll_of_isErdosLovaszFamily hF (by omega) hHit
 
+theorem card_twelve_five_deg4_ge_five {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    5 ≤ ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 4)).card := by
+  by_contra hlt5
+  have hn4_le4 : (deg4Set F).card ≤ 4 := by
+    change ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 4)).card ≤ 4
+    omega
+  have hHit : HitsAll (deg4Set F) F := by
+    intro A hA
+    have hk_pos : 0 < (edgeDeg4 F A).card := by
+      by_contra hk0
+      have hle2 : ∀ v ∈ A, deg F v - 1 ≤ 2 := by
+        intro v hvA
+        have hvV : v ∈ F.biUnion id := Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩
+        have ⟨_, h4⟩ := (card_twelve_five_structural_bounds hF h12).1 v hvV
+        change deg F v ≤ 4 at h4
+        have hne4 : deg F v ≠ 4 := by
+          intro hd4
+          have hpos : 0 < (edgeDeg4 F A).card :=
+            Finset.card_pos.mpr ⟨v, Finset.mem_filter.mpr ⟨hvA, hd4⟩⟩
+          omega
+        omega
+      have hsum_le10 : ∑ v ∈ A, (deg F v - 1) ≤ 10 := by
+        calc ∑ v ∈ A, (deg F v - 1) ≤ ∑ _v ∈ A, 2 := Finset.sum_le_sum hle2
+          _ = 10 := by rw [sum_const_nat_eq, hF.1 A hA]
+      have hge11 := sum_deg_sub_one_ge hF.2.1 hA
+      omega
+    obtain ⟨v, hv⟩ := Finset.card_pos.mp hk_pos
+    have hvA : v ∈ A := (Finset.mem_filter.mp hv).1
+    have hvd4 : deg F v = 4 := (Finset.mem_filter.mp hv).2
+    exact ⟨v, Finset.mem_inter.mpr
+      ⟨Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩, hvd4⟩, hvA⟩⟩
+  exact not_hitsAll_of_isErdosLovaszFamily hF hn4_le4 hHit
+
+theorem card_twelve_five_edge_deg2_le_one {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) {A : Finset ℕ} (hA : A ∈ F) :
+    (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card ≤ 1 := by
+  have hdeg_bounds : ∀ v ∈ F.biUnion id, 2 ≤ deg F v ∧ deg F v ≤ 4 :=
+    (card_twelve_five_structural_bounds hF h12).1
+  let d2A := (A.filter (fun v => deg F v = 2)).card
+  let k4A := (A.filter (fun v => deg F v = 4)).card
+  have hpt1 : ∀ v ∈ A,
+      (deg F v - 1) + (if deg F v = 2 then 1 else 0) = 2 + (if deg F v = 4 then 1 else 0) := by
+    intro v hvA
+    have hvV : v ∈ F.biUnion id := Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩
+    have ⟨h2, h4⟩ := hdeg_bounds v hvV
+    rcases (by omega : deg F v = 2 ∨ deg F v = 3 ∨ deg F v = 4) with hd | hd | hd <;> simp [hd]
+  have hsum_id : (∑ v ∈ A, (deg F v - 1)) + d2A = 10 + k4A := by
+    have hs := Finset.sum_congr rfl hpt1
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, sum_const_nat_eq, hF.1 A hA,
+      ← card_filter_eq_sum_ite, ← card_filter_eq_sum_ite] at hs
+    exact hs
+  have hpt2 : ∀ v ∈ A,
+      (if deg F v = 2 then 1 else 0) + (if deg F v = 4 then 1 else 0) ≤ 1 := by
+    intro v _
+    split_ifs <;> omega
+  have hsum_le5 : d2A + k4A ≤ 5 := by
+    have hs := Finset.sum_le_sum hpt2
+    rw [Finset.sum_add_distrib, sum_const_nat_eq, hF.1 A hA,
+      ← card_filter_eq_sum_ite, ← card_filter_eq_sum_ite] at hs
+    omega
+  have hge11 := sum_deg_sub_one_ge hF.2.1 hA
+  change d2A ≤ 1
+  by_contra hgt1
+  have hd2_ge2 : 2 ≤ d2A := by omega
+  have hk4_eq3 : k4A = 3 := by omega
+  have hk4_edge : (edgeDeg4 F A).card = 3 := hk4_eq3
+  have hge12 : 12 ≤ ∑ v ∈ A, (deg F v - 1) :=
+    sum_deg_sub_one_ge_twelve_of_edgeDeg4_eq_three hF h12 hA hk4_edge
+  omega
+
+theorem card_twelve_five_deg2_le_six {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 2)).card ≤ 6 := by
+  let deg2Set := (F.biUnion id).filter (fun v => deg F v = 2)
+  have hfilter_eq : ∀ A ∈ F, deg2Set.filter (· ∈ A) = A.filter (fun v => deg F v = 2) := by
+    intro A hA
+    ext x
+    simp only [deg2Set, Finset.mem_filter, Finset.mem_biUnion, id_eq]
+    constructor
+    · rintro ⟨⟨_, hd2⟩, hxA⟩; exact ⟨hxA, hd2⟩
+    · rintro ⟨hxA, hd2⟩; exact ⟨⟨⟨A, hA, hxA⟩, hd2⟩, hxA⟩
+  have hdouble : ∑ A ∈ F, (A.filter (fun v => deg F v = 2)).card = 2 * deg2Set.card := by
+    have h1 : ∀ A ∈ F,
+        (A.filter (fun v => deg F v = 2)).card = ∑ v ∈ deg2Set, if v ∈ A then 1 else 0 := by
+      intro A hA
+      rw [← hfilter_eq A hA, card_filter_eq_sum_ite]
+    rw [Finset.sum_congr rfl h1, Finset.sum_comm]
+    have h2 : ∀ v ∈ deg2Set, (∑ A ∈ F, if v ∈ A then 1 else 0) = 2 := by
+      intro v hv
+      rw [← card_filter_eq_sum_ite]
+      exact (Finset.mem_filter.mp hv).2
+    rw [Finset.sum_congr rfl h2, sum_const_nat_eq, mul_comm]
+  have hle12 : ∑ A ∈ F, (A.filter (fun v => deg F v = 2)).card ≤ 12 := by
+    calc ∑ A ∈ F, (A.filter (fun v => deg F v = 2)).card
+        ≤ ∑ _A ∈ F, 1 := Finset.sum_le_sum fun A hA => card_twelve_five_edge_deg2_le_one hF h12 hA
+      _ = 12 := by rw [sum_const_nat_eq, h12, mul_one]
+  change deg2Set.card ≤ 6
+  omega
+
+theorem card_twelve_five_v19_structural_reduction {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12)
+    (hv19 : (F.biUnion id).card = 19) :
+    let V := F.biUnion id
+    let n2 := (V.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card
+    let n3 := (V.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card
+    let n4 := (V.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card
+    5 ≤ n4 ∧ n4 ≤ 9 ∧ n2 + 3 = n4 ∧ n3 + 2 * n4 = 22 ∧
+      (n4 = 9 →
+        (∀ A ∈ F, (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1) ∧
+          ∃ A ∈ F,
+            (A.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 4 ∧
+              (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 ∧
+              (A.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 0) := by
+  intro V n2 n3 n4
+  have hvc := card_twelve_five_vertex_count_eq hF h12
+  have hv19_prev := (card_twelve_five_vertex_le_nineteen hF h12).2.2.2 hv19
+  have hn4_ge5 := card_twelve_five_deg4_ge_five hF h12
+  change V.card = n2 + n3 + n4 ∧ 2 * n2 + 3 * n3 + 4 * n4 = 60 ∧ 2 * V.card + n3 + 2 * n4 = 60 at hvc
+  change 4 ≤ n4 ∧ n4 ≤ 9 at hv19_prev
+  change 5 ≤ n4 at hn4_ge5
+  have hV19 : V.card = 19 := hv19
+  refine ⟨hn4_ge5, hv19_prev.2, by omega, by omega, fun hn4_9 => ?_⟩
+  have hn2_6 : n2 = 6 := by omega
+  have hn3_4 : n3 = 4 := by omega
+  let V2 := V.filter (fun v => (F.filter (v ∈ ·)).card = 2)
+  have hdouble2 : ∑ A ∈ F, (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 12 := by
+    have hfilter_eq : ∀ A ∈ F, V2.filter (· ∈ A) = A.filter (fun v => (F.filter (v ∈ ·)).card = 2) := by
+      intro A hA; ext x
+      simp only [V2, V, Finset.mem_filter, Finset.mem_biUnion, id_eq]
+      constructor
+      · rintro ⟨⟨_, hd2⟩, hxA⟩; exact ⟨hxA, hd2⟩
+      · rintro ⟨hxA, hd2⟩; exact ⟨⟨⟨A, hA, hxA⟩, hd2⟩, hxA⟩
+    have h1 : ∀ A ∈ F,
+        (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = ∑ v ∈ V2, if v ∈ A then 1 else 0 := by
+      intro A hA; rw [← hfilter_eq A hA, card_filter_eq_sum_ite]
+    rw [Finset.sum_congr rfl h1, Finset.sum_comm]
+    have h2 : ∀ v ∈ V2, (∑ A ∈ F, if v ∈ A then 1 else 0) = 2 := by
+      intro v hv; rw [← card_filter_eq_sum_ite]; exact (Finset.mem_filter.mp hv).2
+    rw [Finset.sum_congr rfl h2, sum_const_nat_eq]
+    have hV2_card : V2.card = n2 := rfl
+    omega
+  have hall_d2_eq1 : ∀ A ∈ F, (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 := by
+    intro A hA
+    have hle1 := card_twelve_five_edge_deg2_le_one hF h12 hA
+    by_contra hne1
+    have hlt1 : (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card < 1 := by omega
+    have hstrict : ∑ B ∈ F, (B.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card < ∑ _B ∈ F, 1 :=
+      Finset.sum_lt_sum (fun B hB => card_twelve_five_edge_deg2_le_one hF h12 hB) ⟨A, hA, hlt1⟩
+    rw [sum_const_nat_eq, h12, mul_one] at hstrict
+    omega
+  refine ⟨hall_d2_eq1, ?_⟩
+  let V3 := V.filter (fun v => (F.filter (v ∈ ·)).card = 3)
+  have hnotHit3 : ¬ HitsAll V3 F := by
+    have hc3 : V3.card ≤ 4 := by
+      have : V3.card = n3 := rfl
+      omega
+    exact not_hitsAll_of_isErdosLovaszFamily hF hc3
+  have hexA : ∃ A ∈ F, (A.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 0 := by
+    by_contra hall_pos
+    apply hnotHit3
+    intro A hA
+    have hpos : 0 < (A.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card := by
+      by_contra hz
+      exact hall_pos ⟨A, hA, by omega⟩
+    obtain ⟨v, hv⟩ := Finset.card_pos.mp hpos
+    have hvA : v ∈ A := (Finset.mem_filter.mp hv).1
+    have hvd3 : (F.filter (v ∈ ·)).card = 3 := (Finset.mem_filter.mp hv).2
+    exact ⟨v, Finset.mem_inter.mpr
+      ⟨Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩, hvd3⟩, hvA⟩⟩
+  rcases hexA with ⟨A, hA, hd3_0⟩
+  have hd2_1 : (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 := hall_d2_eq1 A hA
+  have hpt : ∀ v ∈ A,
+      (if (F.filter (v ∈ ·)).card = 2 then 1 else 0) +
+        (if (F.filter (v ∈ ·)).card = 3 then 1 else 0) +
+        (if (F.filter (v ∈ ·)).card = 4 then 1 else 0) = 1 := by
+    intro v hvA
+    have hvV : v ∈ F.biUnion id := Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩
+    have ⟨h2, h4⟩ := (card_twelve_five_structural_bounds hF h12).1 v hvV
+    rcases (by omega : (F.filter (v ∈ ·)).card = 2 ∨ (F.filter (v ∈ ·)).card = 3 ∨ (F.filter (v ∈ ·)).card = 4) with hd | hd | hd <;>
+      simp [hd]
+  have hsum5 : (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card +
+      (A.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card +
+      (A.filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = 5 := by
+    have hs := Finset.sum_congr rfl hpt
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, sum_const_nat_eq, hF.1 A hA, mul_one,
+      ← card_filter_eq_sum_ite, ← card_filter_eq_sum_ite, ← card_filter_eq_sum_ite] at hs
+    exact hs
+  exact ⟨A, hA, by omega, hd2_1, hd3_0⟩
+
 end Erdos21
