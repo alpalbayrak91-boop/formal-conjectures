@@ -172,7 +172,8 @@ theorem borsuk_conjecture.four.eight_parts (s : Set (ℝ^4)) (hs : IsBounded s)
   formal_proof using formal_conjectures at
     "https://github.com/mo271/formal-conjectures/blob/07a6d25f07ba0e16a916be14e9830c36cfcb9777/FormalConjectures/Wikipedia/BorsukConjecture.lean#L118"]
 theorem borsuk_conjecture.zero : BorsukConjecture 0 := by
-  sorry
+  intro s _ ⟨x, _, y, _, hxy⟩
+  exact False.elim (hxy (Subsingleton.elim x y))
 
 /--
 **Borsuk's conjecture** in dimension $1$: a bounded set of reals with at least two points

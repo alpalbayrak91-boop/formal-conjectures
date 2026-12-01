@@ -269,14 +269,51 @@ lemma qubitSICFamily_normalized (i : Fin 4) :
       omega_norm, omega2_norm, abs_of_pos sqrt2_pos, abs_of_pos sqrt3_pos]
   all_goals (try (field_simp; linarith [h2, h3]))
 
+private lemma overlapSq_vec2 (a₀ a₁ b₀ b₁ : ℂ) :
+    overlapSq (vec2 a₀ a₁) (vec2 b₀ b₁) =
+      ((a₀.re * b₀.re + a₀.im * b₀.im) + (a₁.re * b₁.re + a₁.im * b₁.im)) ^ 2 +
+      ((a₀.re * b₀.im - a₀.im * b₀.re) + (a₁.re * b₁.im - a₁.im * b₁.re)) ^ 2 := by
+  unfold overlapSq vec2 mkStateVector
+  rw [Fin.sum_univ_two]
+  simp [Complex.normSq_apply, sq]
+  ring
+
+private lemma tetraA_sq : tetraA ^ 2 = (1 / 3 : ℝ) := Real.sq_sqrt (by norm_num)
+private lemma tetraA_pow4 : tetraA ^ 4 = (1 / 9 : ℝ) := by
+  calc tetraA ^ 4 = (tetraA ^ 2) ^ 2 := by ring
+  _ = (1 / 3 : ℝ) ^ 2 := by rw [tetraA_sq]
+  _ = 1 / 9 := by norm_num
+private lemma tetraB_sq : tetraB ^ 2 = (2 / 3 : ℝ) := Real.sq_sqrt (by norm_num)
+private lemma tetraB_pow4 : tetraB ^ 4 = (4 / 9 : ℝ) := by
+  calc tetraB ^ 4 = (tetraB ^ 2) ^ 2 := by ring
+  _ = (2 / 3 : ℝ) ^ 2 := by rw [tetraB_sq]
+  _ = 4 / 9 := by norm_num
+private lemma sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+private lemma sqrt3_pow4 : Real.sqrt 3 ^ 4 = 9 := by
+  calc Real.sqrt 3 ^ 4 = (Real.sqrt 3 ^ 2) ^ 2 := by ring
+  _ = 3 ^ 2 := by rw [sqrt3_sq]
+  _ = 9 := by norm_num
+private lemma sqrt3_pow6 : Real.sqrt 3 ^ 6 = 27 := by
+  calc Real.sqrt 3 ^ 6 = (Real.sqrt 3 ^ 2) ^ 3 := by ring
+  _ = 3 ^ 3 := by rw [sqrt3_sq]
+  _ = 27 := by norm_num
+
 /-- The tetrahedral qubit SIC family has the correct constant pairwise overlap. -/
 @[category test, AMS 15 47 81]
 lemma qubitSICFamily_pairwise :
-    HasConstantOverlapSq (sicOverlapSq 2) qubitSICFamily := by sorry
+    HasConstantOverlapSq (sicOverlapSq 2) qubitSICFamily := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;>
+    (try exact False.elim (hij rfl)) <;>
+    ( simp [qubitSICFamily, sicOverlapSq, overlapSq_vec2, ω, Complex.mul_re, Complex.mul_im, sq]
+      ring_nf
+      repeat (first | rw [tetraA_sq] | rw [tetraA_pow4] | rw [tetraB_sq] | rw [tetraB_pow4] | rw [sqrt3_sq] | rw [sqrt3_pow4] | rw [sqrt3_pow6]) )
+  all_goals ring
 
-/-- Dimension $2$ admits a SIC-POVM, witnessed by the tetrahedral qubit SIC. -/
+/-- Dimension 2 admits a SIC-POVM, witnessed by the tetrahedral qubit SIC. -/
 @[category test, AMS 15 47 81]
-theorem hasSICPOVM_two : HasSICPOVM 2 := by sorry
+theorem hasSICPOVM_two : HasSICPOVM 2 :=
+  ⟨qubitSICFamily, qubitSICFamily_normalized, qubitSICFamily_pairwise⟩
 
 /-- Every vector in the Hesse qutrit SIC family is normalized. -/
 @[category test, AMS 15 47 81]

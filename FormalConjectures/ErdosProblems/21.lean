@@ -1705,4 +1705,21 @@ theorem erdos_21.variants.small_values_bounds :
   ⟨erdos_21.variants.f_one, erdos_21.variants.f_two, erdos_21.variants.f_three,
    erdos_21.variants.f_four, erdos_21.variants.f_five_ge_twelve, erdos_21.variants.f_five_le⟩
 
+
+/-- Any 20-vertex set satisfying the 12-edge pair-degree bound `12 * 11 <= sum deg(v)(deg(v)-1)`
+must contain at least one vertex of degree `>= 4`. -/
+@[category API, AMS 5]
+theorem card_twelve_five_v20_exists_deg_ge_four
+    (V : Finset ℕ) (degF : ℕ → ℕ) (hV : V.card = 20)
+    (hpair : 12 * 11 ≤ ∑ v ∈ V, degF v * (degF v - 1)) :
+    ∃ v ∈ V, 4 ≤ degF v := by
+  by_contra hno
+  have hle6 : ∀ v ∈ V, degF v * (degF v - 1) ≤ 6 := by
+    intro v hv
+    have hlt4 : degF v < 4 := by by_contra hge4; exact hno ⟨v, hv, by omega⟩
+    exact Nat.le_trans (Nat.mul_le_mul (by omega : degF v ≤ 3) (by omega : degF v - 1 ≤ 2)) (by omega)
+  have hsum : ∑ v ∈ V, degF v * (degF v - 1) ≤ ∑ _v ∈ V, 6 := Finset.sum_le_sum hle6
+  rw [Finset.sum_const, hV, smul_eq_mul] at hsum
+  omega
+
 end Erdos21
