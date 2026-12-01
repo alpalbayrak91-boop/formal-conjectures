@@ -186,11 +186,129 @@ For primes $q$ and $p$ with $p \mid M_q$, the square $p^2$ divides $M_q = 2^q - 
 `IsWieferichPrime p` holds. The unsolved-problems source states the forward direction from
 $p^2 \mid M_q$ to `IsWieferichPrime p`; the converse under $p \mid M_q$ is added here.
 -/
+private lemma geom_sum_nat_mul_sub_one (a m : ℕ) (ha : 1 ≤ a) :
+    (a - 1) * (∑ j ∈ Finset.range m, a ^ j) = a ^ m - 1 := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ, mul_add, ih]
+    have h1 : 1 ≤ a ^ m := Nat.one_le_pow m a ha
+    have h2 : (a - 1) * a ^ m + a ^ m = a ^ (m + 1) := by
+      calc (a - 1) * a ^ m + a ^ m = ((a - 1) + 1) * a ^ m := by ring
+        _ = a * a ^ m := by rw [Nat.sub_add_cancel ha]
+        _ = a ^ (m + 1) := by rw [pow_succ']
+    omega
+
+private lemma modEq_pow_two_gcd {p : ℕ} :
+    ∀ a b : ℕ, 2 ^ a ≡ 1 [MOD p] → 2 ^ b ≡ 1 [MOD p] → 2 ^ Nat.gcd a b ≡ 1 [MOD p]
+  | 0, _, _, hb => by simpa using hb
+  | a + 1, b, ha, hb => by
+    rw [Nat.gcd_succ]
+    have hdiv : 2 ^ b = (2 ^ (a + 1)) ^ (b / (a + 1)) * 2 ^ (b % (a + 1)) := by
+      rw [← pow_mul, ← pow_add, Nat.div_add_mod]
+    have hpow1 : (2 ^ (a + 1)) ^ (b / (a + 1)) ≡ 1 [MOD p] := by
+      simpa using ha.pow (b / (a + 1))
+    have hmul : 1 * 2 ^ (b % (a + 1)) ≡ 2 ^ b [MOD p] := by
+      calc 1 * 2 ^ (b % (a + 1))
+          ≡ (2 ^ (a + 1)) ^ (b / (a + 1)) * 2 ^ (b % (a + 1)) [MOD p] :=
+            hpow1.symm.mul_right _
+        _ = 2 ^ b := hdiv.symm
+    have hrem : 2 ^ (b % (a + 1)) ≡ 1 [MOD p] := by
+      rw [one_mul] at hmul
+      exact hmul.trans hb
+    exact modEq_pow_two_gcd (b % (a + 1)) (a + 1) hrem ha
+termination_by a _ => a
+decreasing_by exact Nat.mod_lt b (Nat.succ_pos a)
+
 @[category textbook, AMS 11]
 theorem sq_dvd_mersenne_iff_isWieferichPrime
     {q p : ℕ} (hq : q.Prime) (hp : p.Prime) (hdvd : p ∣ mersenne q) :
     p ^ 2 ∣ mersenne q ↔ IsWieferichPrime p := by
-  sorry
+  have : Fact p.Prime := ⟨hp⟩
+  have hmers : mersenne q = 2 ^ q - 1 := rfl
+  rw [hmers] at hdvd ⊢
+  have hp_ne_two : p ≠ 2 := by
+    intro hp2
+    subst hp2
+    rcases hdvd with ⟨k, hk⟩
+    have h2q_even : 2 ∣ 2 ^ q := dvd_pow_self 2 hq.ne_zero
+    rcases h2q_even with ⟨t, ht⟩
+    have hpos : 1 ≤ 2 ^ q := Nat.one_le_pow q 2 (by omega)
+    omega
+  have hp_gt2 : 2 < p := lt_of_le_of_ne hp.two_le hp_ne_two.symm
+  have h2_ne0 : (2 : ZMod p) ≠ 0 := by
+    intro h0
+    have hdvd2 : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).1 (by simpa using h0)
+    have hle : p ≤ 2 := Nat.le_of_dvd (by omega) hdvd2
+    omega
+  have hflt_zmod : ((2 ^ (p - 1) : ℕ) : ZMod p) = ((1 : ℕ) : ZMod p) := by
+    push_cast
+    exact ZMod.pow_card_sub_one_eq_one h2_ne0
+  have hflt : 2 ^ (p - 1) ≡ 1 [MOD p] := (ZMod.natCast_eq_natCast_iff _ _ p).1 hflt_zmod
+  have h2q_mod : 2 ^ q ≡ 1 [MOD p] := by
+    rcases hdvd with ⟨k, hk⟩
+    have hpos : 1 ≤ 2 ^ q := Nat.one_le_pow q 2 (by omega)
+    have heq : 2 ^ q = p * k + 1 := by omega
+    rw [Nat.ModEq, heq, Nat.mul_add_mod_self_left]
+  have hgcd_mod : 2 ^ Nat.gcd q (p - 1) ≡ 1 [MOD p] := modEq_pow_two_gcd q (p - 1) h2q_mod hflt
+  have hq_dvd_pm1 : q ∣ p - 1 := by
+    rcases hq.eq_one_or_self_of_dvd (Nat.gcd q (p - 1)) (Nat.gcd_dvd_left q (p - 1)) with h1 | hq_eq
+    · rw [h1, pow_one] at hgcd_mod
+      have hdvd1 : p ∣ 2 - 1 := (Nat.modEq_iff_dvd' (by omega)).1 hgcd_mod.symm
+      exact False.elim (hp.not_dvd_one hdvd1)
+    · rw [← hq_eq]
+      exact Nat.gcd_dvd_right q (p - 1)
+  rcases hq_dvd_pm1 with ⟨m, hm⟩
+  have hm_pos : 1 ≤ m := by
+    by_contra hm0
+    have : m = 0 := by omega
+    subst this
+    omega
+  have hm_lt_p : m < p := by
+    have hq2 : 2 ≤ q := hq.two_le
+    have hqm : 2 * m ≤ q * m := Nat.mul_le_mul_right m hq2
+    omega
+  let a := 2 ^ q
+  let S := ∑ j ∈ Finset.range m, a ^ j
+  have hS_mod : S ≡ m [MOD p] := by
+    have hsum : ∑ j ∈ Finset.range m, (a : ZMod p) ^ j = ∑ _j ∈ Finset.range m, (1 : ZMod p) := by
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      have ha1 : ((a : ℕ) : ZMod p) = ((1 : ℕ) : ZMod p) :=
+        (ZMod.natCast_eq_natCast_iff a 1 p).2 h2q_mod
+      push_cast at ha1
+      rw [ha1, one_pow]
+    have hcast : ((S : ℕ) : ZMod p) = (m : ZMod p) := by
+      dsimp [S]
+      rw [Nat.cast_sum]
+      simp only [Nat.cast_pow]
+      rw [hsum, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    exact (ZMod.natCast_eq_natCast_iff S m p).1 hcast
+  have hp_not_dvd_S : ¬ p ∣ S := by
+    intro hdS
+    have hd_m : p ∣ m := (Nat.ModEq.dvd_iff hS_mod dvd_rfl).1 hdS
+    have : p ≤ m := Nat.le_of_dvd (by omega) hd_m
+    omega
+  have hcop : Nat.Coprime p S := hp.coprime_iff_not_dvd.2 hp_not_dvd_S
+  have hfact : 2 ^ (p - 1) - 1 = (a - 1) * S := by
+    have hpm1 : 2 ^ (p - 1) = a ^ m := by
+      dsimp [a]
+      rw [hm, pow_mul]
+    have ha1 : 1 ≤ a := Nat.one_le_pow q 2 (by omega)
+    rw [hpm1, geom_sum_nat_mul_sub_one a m ha1]
+  rcases hdvd with ⟨k, hk⟩
+  unfold IsWieferichPrime
+  rw [isWieferichPrimeBase_iff, sq, hk, hfact, hk]
+  constructor
+  · intro hsq
+    refine ⟨hp, ?_⟩
+    rcases hsq with ⟨t, ht⟩
+    exact ⟨t * S, by rw [ht]; ring⟩
+  · rintro ⟨-, hsq⟩
+    have hmul : p * p ∣ p * (k * S) := by simpa [mul_assoc] using hsq
+    have hp_ks : p ∣ k * S := (mul_dvd_mul_iff_left hp.ne_zero).1 hmul
+    have hp_k : p ∣ k := hcop.dvd_of_dvd_mul_right hp_ks
+    exact mul_dvd_mul_left p hp_k
+
 
 /--
 Rotkiewicz's theorem (1965): if infinitely many values $M_n = 2^n - 1$ are squarefree, then

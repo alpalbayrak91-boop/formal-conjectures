@@ -85,7 +85,63 @@ theorem isMaximalPrimeGapIndex_zero : IsMaximalPrimeGapIndex 0 :=
 @[category textbook, AMS 11]
 theorem infinite_maximalPrimeGapIndex :
     {n : ℕ | IsMaximalPrimeGapIndex n}.Infinite := by
-  sorry
+  classical
+  refine Set.infinite_of_forall_exists_gt fun N ↦ ?_
+  let B := (Finset.range (N + 1)).sup primeGap
+  have hB_le : ∀ m ≤ N, primeGap m ≤ B := fun m hm ↦
+    Finset.le_sup (f := primeGap) (Finset.mem_range.2 (by omega))
+  have hEx : ∃ k : ℕ, B < primeGap k := by
+    let M := (B + 2).factorial + 2
+    have hcomp : ∀ j, M ≤ j → j ≤ M + B → ¬ j.Prime := by
+      intro j hj1 hj2 hjp
+      set i := j - (B + 2).factorial
+      have hi_ge : 2 ≤ i := by omega
+      have hi_le : i ≤ B + 2 := by omega
+      have hj_eq : j = (B + 2).factorial + i := by omega
+      have hdvd_fact : i ∣ (B + 2).factorial := Nat.dvd_factorial (by omega) hi_le
+      have hdvd_j : i ∣ j := by rw [hj_eq]; exact dvd_add hdvd_fact dvd_rfl
+      have hpos : 0 < (B + 2).factorial := Nat.factorial_pos _
+      rcases hjp.eq_one_or_self_of_dvd i hdvd_j with h1 | hself <;> omega
+    have hinf_p : {p : ℕ | p.Prime}.Infinite := Nat.infinite_setOfPred_prime
+    have hmono : StrictMono (Nat.nth Nat.Prime) := Nat.nth_strictMono hinf_p
+    have hp_nth : ∀ i, (Nat.nth Nat.Prime i).Prime := Nat.nth_mem_of_infinite hinf_p
+    let k := Nat.findGreatest (fun i ↦ Nat.nth Nat.Prime i ≤ M) M
+    have hk0 : Nat.nth Nat.Prime 0 ≤ M := by
+      rw [Nat.nth_prime_zero_eq_two]
+      have : 1 ≤ (B + 2).factorial := Nat.factorial_pos _
+      omega
+    have hk_le : Nat.nth Nat.Prime k ≤ M :=
+      Nat.findGreatest_spec (P := fun i ↦ Nat.nth Nat.Prime i ≤ M) (Nat.zero_le M) hk0
+    have hk_lt_M : Nat.nth Nat.Prime k < M := by
+      rcases lt_or_eq_of_le hk_le with hlt | heq
+      · exact hlt
+      · exfalso
+        exact hcomp M le_rfl (by omega) (heq ▸ hp_nth k)
+    have hk1_gt_M : M < Nat.nth Nat.Prime (k + 1) := by
+      by_cases hkM : k + 1 ≤ M
+      · have hnot := Nat.findGreatest_is_greatest
+          (P := fun i ↦ Nat.nth Nat.Prime i ≤ M) (by omega : k < k + 1) hkM
+        omega
+      · have hid : k + 1 ≤ Nat.nth Nat.Prime (k + 1) := hmono.id_le (k + 1)
+        omega
+    have hk1_gt_MB : M + B < Nat.nth Nat.Prime (k + 1) := by
+      by_contra hle
+      exact hcomp (Nat.nth Nat.Prime (k + 1)) (by omega) (not_lt.1 hle) (hp_nth (k + 1))
+    refine ⟨k, ?_⟩
+    unfold primeGap
+    omega
+  let n := Nat.find hEx
+  have hn_gt : B < primeGap n := Nat.find_spec hEx
+  have hn_max : IsMaximalPrimeGapIndex n := by
+    intro m hm
+    have hle : ¬ B < primeGap m := Nat.find_min hEx hm
+    omega
+  have hN_lt : N < n := by
+    by_contra hle
+    have := hB_le n (by omega)
+    omega
+  exact ⟨n, hn_max, hN_lt⟩
+
 
 /-- Shanks's maximal prime gap conjecture (1964): the maximal prime gap $G(x)$ starting below $x$
 satisfies $G(x) \sim (\log x)^2$ as $x \to \infty$ (contradicted by Granville's refinement
