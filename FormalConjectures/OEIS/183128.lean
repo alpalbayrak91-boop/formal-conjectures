@@ -48,25 +48,124 @@ $\exp\bigl(\sum_{n \ge 1} [\sum_{k \ge 0} \binom{n+k-1}{k}^{k^2+1} x^k] x^n/n\bi
 noncomputable def a (m : ℕ) : ℚ :=
   coeff m (hannaExp fun n k => ((n + k - 1).choose k : ℤ) ^ (k ^ 2 + 1))
 
+private abbrev f183128 (n k : ℕ) : ℤ := ((n + k - 1).choose k : ℤ) ^ (k ^ 2 + 1)
+private noncomputable abbrev L : ℚ⟦X⟧ := hannaLog f183128
+
+@[category API, AMS 11]
+private lemma L_c0 : coeff 0 L = 0 := by simp [L, hannaLog]
+
+@[category API, AMS 11]
+private lemma L_const : constantCoeff L = 0 := by simp [L, hannaLog]
+
+@[category API, AMS 11]
+private lemma L_hasSubst : HasSubst L :=
+  PowerSeries.HasSubst.of_constantCoeff_zero' L_const
+
+@[category API, AMS 11]
+private lemma L_c1 : coeff 1 L = 1 := by
+  simp [L, hannaLog, f183128]
+
+@[category API, AMS 11]
+private lemma L_c2 : coeff 2 L = 3 / 2 := by
+  have h : Finset.Icc 1 2 = {1, 2} := by ext x; simp; omega
+  simp [L, hannaLog, f183128, h]; norm_num
+
+@[category API, AMS 11]
+private lemma L_c3 : coeff 3 L = 10 / 3 := by
+  have h : Finset.Icc 1 3 = {1, 2, 3} := by ext x; simp; omega
+  simp [L, hannaLog, f183128, h]; norm_num
+
+@[category API, AMS 11]
+private lemma L_c4 : coeff 4 L = 503 / 4 := by
+  have h : Finset.Icc 1 4 = {1, 2, 3, 4} := by ext x; simp; omega
+  simp [L, hannaLog, f183128, h]; norm_num
+
+@[category API, AMS 11]
+private lemma coeff_pow_L_eq_zero_of_lt {m d : ℕ} (h : m < d) : coeff m (L ^ d) = 0 := by
+  induction d generalizing m with
+  | zero => omega
+  | succ d ih =>
+    rw [pow_succ, coeff_mul]
+    apply Finset.sum_eq_zero
+    rintro ⟨i, j⟩ hij
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
+    dsimp at hij
+    by_cases hj : j = 0
+    · subst hj; simp [L_c0]
+    · have hi : i < d := by omega
+      simp [ih hi]
+
+@[category API, AMS 11]
+private lemma coeff_a_eq_sum (m : ℕ) :
+    a m = ∑ d ∈ Finset.range (m + 1), ((d.factorial : ℚ))⁻¹ * coeff m (L ^ d) := by
+  change coeff m (subst L (exp ℚ)) = _
+  rw [PowerSeries.coeff_subst' L_hasSubst (exp ℚ) m]
+  rw [finsum_eq_sum_of_support_subset (s := Finset.range (m + 1))]
+  · refine Finset.sum_congr rfl fun d _ => ?_
+    simp [PowerSeries.coeff_exp, smul_eq_mul]
+  · intro d hd
+    rw [Function.mem_support] at hd
+    rw [Finset.mem_coe, Finset.mem_range]
+    by_contra hge
+    have hzero : coeff m (L ^ d) = 0 := coeff_pow_L_eq_zero_of_lt (by omega)
+    simp [hzero] at hd
+
+@[category API, AMS 11]
+private lemma L2_c2 : coeff 2 (L ^ 2) = 1 := by
+  simp [sq, coeff_mul, Finset.Nat.antidiagonal_succ, L_c0, L_c1]
+
+@[category API, AMS 11]
+private lemma L2_c3 : coeff 3 (L ^ 2) = 3 := by
+  simp [sq, coeff_mul, Finset.Nat.antidiagonal_succ, L_c0, L_c1, L_c2]
+
+@[category API, AMS 11]
+private lemma L2_c4 : coeff 4 (L ^ 2) = 107 / 12 := by
+  simp [sq, coeff_mul, Finset.Nat.antidiagonal_succ, L_c0, L_c1, L_c2, L_c3]; norm_num
+
+@[category API, AMS 11]
+private lemma L3_c3 : coeff 3 (L ^ 3) = 1 := by
+  rw [pow_succ]
+  simp [coeff_mul, Finset.Nat.antidiagonal_succ, L_c0, L_c1, L2_c2,
+    coeff_pow_L_eq_zero_of_lt (m := 0) (d := 2) (by omega),
+    coeff_pow_L_eq_zero_of_lt (m := 1) (d := 2) (by omega)]
+
+@[category API, AMS 11]
+private lemma L3_c4 : coeff 4 (L ^ 3) = 9 / 2 := by
+  rw [pow_succ]
+  simp [coeff_mul, Finset.Nat.antidiagonal_succ, L_c0, L_c1, L_c2, L2_c2, L2_c3,
+    coeff_pow_L_eq_zero_of_lt (m := 0) (d := 2) (by omega),
+    coeff_pow_L_eq_zero_of_lt (m := 1) (d := 2) (by omega)]
+  norm_num
+
+@[category API, AMS 11]
+private lemma L4_c4 : coeff 4 (L ^ 4) = 1 := by
+  rw [pow_succ]
+  simp [coeff_mul, Finset.Nat.antidiagonal_succ, L_c0, L_c1, L3_c3,
+    coeff_pow_L_eq_zero_of_lt (m := 0) (d := 3) (by omega),
+    coeff_pow_L_eq_zero_of_lt (m := 1) (d := 3) (by omega),
+    coeff_pow_L_eq_zero_of_lt (m := 2) (d := 3) (by omega)]
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  rw [coeff_a_eq_sum]; simp
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
-  sorry
+  rw [coeff_a_eq_sum]; simp [Finset.sum_range_succ, L_c1]
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 2 := by
-  sorry
+  rw [coeff_a_eq_sum]; simp [Finset.sum_range_succ, L_c2, L2_c2]; norm_num
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 5 := by
-  sorry
+  rw [coeff_a_eq_sum]; simp [Finset.sum_range_succ, L_c3, L2_c3, L3_c3]; norm_num [Nat.factorial]
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 131 := by
-  sorry
+  rw [coeff_a_eq_sum]
+  simp [Finset.sum_range_succ, L_c4, L2_c4, L3_c4, L4_c4]
+  norm_num [Nat.factorial]
 
 /--
 "Conjecture: this sequence consists entirely of integers."
