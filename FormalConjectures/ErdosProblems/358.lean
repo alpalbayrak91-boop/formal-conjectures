@@ -36,7 +36,7 @@ Let $a$ be an infinite sequence of integers. `intervalRepresentations A n` is th
 to $$n=\sum_{u\leq i\leq v}a_i.$$ where `u` and `v` are positive integers.
 -/
 def intervalRepresentations (A : ℕ → ℕ) (n : ℕ) : Set (ℕ × ℕ) :=
-  {(u, v) | 0 < u ∧ u ≤ v ∧ n = ∑ i ∈ Icc u v, A i}
+  {(u, v) | 0 < u ∧ 0 < v ∧ n = ∑ i ∈ Icc u v, A i}
 
 /-
 Let $a$ be an infinite sequence of integers. Let $f(n)$ count the number of
@@ -116,7 +116,7 @@ $$n=\sum_{u\leq i\leq v}a_i$$ with a single term, so discarding the single-term 
 loses at most one solution.
 -/
 @[category API, AMS 5 11]
-theorem one_le_g_of_two_le_f {A : ℕ → ℕ} (hA : StrictMono A) {n : ℕ} (_hn : 0 < n)
+theorem one_le_g_of_two_le_f {A : ℕ → ℕ} (hA : StrictMono A) {n : ℕ} (hn : 0 < n)
     (hf : 2 ≤ f A n) : 1 ≤ g A n := by
   classical
   have hfin : (intervalRepresentations A n).Finite := by
@@ -128,7 +128,7 @@ theorem one_le_g_of_two_le_f {A : ℕ → ℕ} (hA : StrictMono A) {n : ℕ} (_h
     rintro ⟨u, v⟩ hr
     simp only [intervalRepresentationsNonTrivial, Set.mem_ofPred_eq] at hr
     simp only [intervalRepresentations, Set.mem_ofPred_eq]
-    exact ⟨hr.1, hr.2.2.1.le, hr.2.2.2⟩
+    exact ⟨hr.1, hr.2.1, hr.2.2.2⟩
   refine (Set.ncard_pos (hfin.subset hsub)).mpr ?_
   by_contra hempty
   rw [Set.not_nonempty_iff_eq_empty] at hempty
@@ -136,8 +136,11 @@ theorem one_le_g_of_two_le_f {A : ℕ → ℕ} (hA : StrictMono A) {n : ℕ} (_h
   have key : ∀ r ∈ intervalRepresentations A n, r.1 = r.2 ∧ A r.1 = n := by
     rintro ⟨u, v⟩ hr
     simp only [intervalRepresentations, Set.mem_ofPred_eq] at hr
-    obtain ⟨hu, hle, hsum⟩ := hr
-    have hv : 0 < v := hu.trans_le hle
+    obtain ⟨hu, hv, hsum⟩ := hr
+    have hle : u ≤ v := by
+      by_contra hc
+      rw [Finset.Icc_eq_empty hc, Finset.sum_empty] at hsum
+      omega
     have huv : u = v := by
       rcases eq_or_lt_of_le hle with h | h
       · exact h
