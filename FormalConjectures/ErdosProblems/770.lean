@@ -37,7 +37,7 @@ namespace Erdos770
 
 /-- Let $h n$ be the minimal number such that $2 ^ n - 1, \dots, h(n) ^ n - 1$
 are collectively coprime. -/
-noncomputable def h (n : ℕ) : ℕ∞ := sInf {m | 2 < m ∧
+noncomputable def h (n : ℕ) : ℕ∞ := sInf {m | 2 ≤ m ∧
   ((Finset.Icc 2 m.toNat).image fun i => (i ^ n - 1)).gcd id = 1}
 
 /-- `n + 1` is prime iff `h n = n + 1`. This is described as 'easy to see' in [Er74b]. -/
