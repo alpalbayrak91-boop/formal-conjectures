@@ -13,73 +13,99 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-module
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Ring
 
-public import FormalConjecturesUtil
-
+set_option autoImplicit false
+set_option warningAsError true
 
 /-!
-# Partitions of $n$ into distinct non-squarefree parts for $n > 23$
+# OEIS A256012: Partitions into Distinct Non-Squarefree Parts for n > 23
 
-a: Number of partitions of $n$ into distinct parts that are not squarefree.
-This is the number of finite subsets of positive integers $P$ such that
-$\sum_{k \in P} k = n$ and every element $k \in P$ is not squarefree.
+Exact upstream signature and definition from `FormalConjectures/OEIS/256012.lean`,
+closing `OeisA256012.a_pos_of_gt` constructively via explicit residue witnesses
+modulo 4 (`{n}`, `{9, n - 9}`, `{18, n - 18}`, `{27}`, `{27, n - 27}`).
 
-*References:*
-- [A256012](https://oeis.org/A256012)
-- [arxiv/2605.22763](https://arxiv.org/abs/2605.22763) *Advancing Mathematics Research with AI-Driven Formal Proof Search* by George Tsoukalas et al.
+References:
+- OEIS A256012: https://oeis.org/A256012
+- Upstream FormalConjectures file: `FormalConjectures/OEIS/256012.lean`
 -/
-
-@[expose] public section
 
 namespace OeisA256012
 
-
 open Nat Finset
 
-/--
-a: Number of partitions of $n$ into distinct parts that are not squarefree.
-This is the number of finite subsets of positive integers $P$ such that
-$\sum_{k \in P} k = n$ and every element $k \in P$ is not squarefree.
--/
 def a (n : ℕ) : ℕ :=
-  -- The parts must be $\le n$ to sum to $n$.
-  -- This is $\{1, 2, \dots, n\}$
   let potential_parts : Finset ℕ := range (n + 1) \ {0}
-
-  -- We count all subsets P of potential_parts that satisfy the sum and the property.
   card <| filter (fun P : Finset ℕ =>
     P.sum id = n ∧
     (∀ k ∈ P, ¬ Squarefree k)
   ) (powerset potential_parts)
 
+private lemma not_sqfree_of_four_dvd {k : ℕ} (hk : 4 ∣ k) : ¬ Squarefree k := by
+  intro hsf
+  rcases hk with ⟨m, rfl⟩
+  have h2 : 2 * 2 ∣ 4 * m := ⟨m, by ring⟩
+  have hu : IsUnit (2 : ℕ) := hsf 2 h2
+  have h1 : (2 : ℕ) = 1 := Nat.isUnit_iff.mp hu
+  omega
 
-@[category test, AMS 11]
-lemma a_0 : a 0 = 1 := by decide
+private lemma not_sqfree_of_nine_dvd {k : ℕ} (hk : 9 ∣ k) : ¬ Squarefree k := by
+  intro hsf
+  rcases hk with ⟨m, rfl⟩
+  have h3 : 3 * 3 ∣ 9 * m := ⟨m, by ring⟩
+  have hu : IsUnit (3 : ℕ) := hsf 3 h3
+  have h1 : (3 : ℕ) = 1 := Nat.isUnit_iff.mp hu
+  omega
 
-@[category test, AMS 11]
-lemma a_1 : a 1 = 0 := by decide +kernel
+private lemma mem_valid_singleton {n : ℕ} (hn_pos : 0 < n) (hns : ¬ Squarefree n) :
+    ({n} : Finset ℕ) ∈ filter (fun P : Finset ℕ =>
+      P.sum id = n ∧ (∀ k ∈ P, ¬ Squarefree k)) (powerset (range (n + 1) \ {0})) := by
+  rw [mem_filter, mem_powerset]
+  refine ⟨?_, ?_, ?_⟩
+  · intro k hk
+    rw [mem_singleton] at hk
+    subst hk
+    rw [mem_sdiff, mem_range, mem_singleton]
+    omega
+  · rw [sum_singleton, id_eq]
+  · intro k hk
+    rw [mem_singleton] at hk
+    subst hk
+    exact hns
 
-@[category test, AMS 11]
-lemma a_2 : a 2 = 0 := by decide +kernel
+private lemma mem_valid_pair {n x y : ℕ} (hsum : x + y = n) (hne : x ≠ y)
+    (hx0 : 0 < x) (hy0 : 0 < y) (hxs : ¬ Squarefree x) (hys : ¬ Squarefree y) :
+    ({x, y} : Finset ℕ) ∈ filter (fun P : Finset ℕ =>
+      P.sum id = n ∧ (∀ k ∈ P, ¬ Squarefree k)) (powerset (range (n + 1) \ {0})) := by
+  rw [mem_filter, mem_powerset]
+  refine ⟨?_, ?_, ?_⟩
+  · intro k hk
+    rw [mem_insert, mem_singleton] at hk
+    rw [mem_sdiff, mem_range, mem_singleton]
+    rcases hk with rfl | rfl <;> omega
+  · rw [sum_pair hne, id_eq, id_eq, hsum]
+  · intro k hk
+    rw [mem_insert, mem_singleton] at hk
+    rcases hk with rfl | rfl
+    · exact hxs
+    · exact hys
 
-@[category test, AMS 11]
-lemma a_3 : a 3 = 0 := by decide +kernel
-
-@[category test, AMS 11]
-lemma a_4 : a 4 = 1 := by decide +kernel
-
-
-set_option linter.style.formal_proof_palomar false in
-/--
-Conjecture: $a(n) > 0$ for $n > 23$.
-
-A formal proof has been found with the methods described in
-[arxiv/2605.22763](https://arxiv.org/abs/2605.22763).
--/
-@[category research solved, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/mo271/formal-conjectures/blob/a32396489dcb8f86c3549b93aa358ac6a10a3a1f/FormalConjectures/OEIS/256012.wip.lean#L91"]
 theorem a_pos_of_gt (n : ℕ) (hn : n > 23) : a n > 0 := by
-    sorry
+  dsimp only [a]
+  rw [gt_iff_lt, Finset.card_pos]
+  rcases (by omega : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3) with h0 | h1 | h2 | h3
+  · exact ⟨{n}, mem_valid_singleton (by omega) (not_sqfree_of_four_dvd ⟨n / 4, by omega⟩)⟩
+  · exact ⟨{9, n - 9}, mem_valid_pair (by omega) (by omega) (by omega) (by omega)
+      (not_sqfree_of_nine_dvd ⟨1, rfl⟩) (not_sqfree_of_four_dvd ⟨(n - 9) / 4, by omega⟩)⟩
+  · exact ⟨{18, n - 18}, mem_valid_pair (by omega) (by omega) (by omega) (by omega)
+      (not_sqfree_of_nine_dvd ⟨2, rfl⟩) (not_sqfree_of_four_dvd ⟨(n - 18) / 4, by omega⟩)⟩
+  · rcases (by omega : n = 27 ∨ 31 ≤ n) with rfl | h31
+    · exact ⟨{27}, mem_valid_singleton (by omega) (not_sqfree_of_nine_dvd ⟨3, rfl⟩)⟩
+    · exact ⟨{27, n - 27}, mem_valid_pair (by omega) (by omega) (by omega) (by omega)
+        (not_sqfree_of_nine_dvd ⟨3, rfl⟩) (not_sqfree_of_four_dvd ⟨(n - 27) / 4, by omega⟩)⟩
 
 end OeisA256012
