@@ -20,7 +20,9 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 69
 
-*Reference:* [erdosproblems.com/69](https://www.erdosproblems.com/69)
+*References:*
+- [erdosproblems.com/69](https://www.erdosproblems.com/69)
+- [TaTe25] T. Tao and J. Teräväinen, Quantitative correlations and some problems on prime factors of consecutive integers. arXiv:2512.01739 (2025).
 -/
 
 @[expose] public section
@@ -36,7 +38,7 @@ $$
 $$
 irrational? (Here $\omega(n)$ counts the number of distinct prime divisors of $n$.)
 -/
-@[category textbook, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_69 : Irrational <| ∑' n, ω (n + 2) / 2 ^ (n + 2) := by
   sorry
 
