@@ -82,7 +82,8 @@ theorem erdos_141 :
 /--
 The existence of such progressions has been verified for $k≤10$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://github.com/alpalbayrak91-boop/alplab-vendi-ast-synth/blob/feat/SAAT-fsporkulubu9-202612060435/formal/Erdos141VariantsFirstCasesKapi.lean"]
 theorem erdos_141.variants.first_cases :
     (∀ k ≥ 3, k ≤ 10 → ∃ (s : Set ℕ), s.IsAPAndPrimeProgressionOfLength k) := by
   sorry
