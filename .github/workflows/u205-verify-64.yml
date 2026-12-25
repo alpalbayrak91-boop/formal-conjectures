@@ -1,0 +1,32 @@
+name: U205 Verify ErdosProblems 64
+on:
+  push:
+    branches:
+      - tmp/u205-verify-erdos-64
+permissions:
+  contents: read
+jobs:
+  verify-64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Generate FormalConjecturesForMathlib.lean
+        run: ./scripts/mk_all_formathlib.sh
+      - name: Build FormalConjectures.ErdosProblems.64
+        run: lake build FormalConjectures.ErdosProblems.64
+      - name: Check axioms of proved theorems
+        run: |
+          cat << 'EOF' > /tmp/check_axioms_64.lean
+          import FormalConjectures.ErdosProblems.64
+          #print axioms Erdos64.four_cycle_of_forall_ne_adj
+          #print axioms Erdos64.erdos_64.variants.completeGraph
+          #print axioms Erdos64.erdos_64.variants.card_le_four
+          EOF
+          /home/alp/.local/bin/uzak-hesap lake-env-lean /tmp/check_axioms_64.lean
