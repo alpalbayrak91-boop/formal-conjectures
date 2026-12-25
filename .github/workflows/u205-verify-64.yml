@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - tmp/u205-verify-erdos-64
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -29,4 +30,4 @@ jobs:
           #print axioms Erdos64.erdos_64.variants.completeGraph
           #print axioms Erdos64.erdos_64.variants.card_le_four
           EOF
-          /home/alp/.local/bin/uzak-hesap lake-env-lean /tmp/check_axioms_64.lean
+          lake env lean /tmp/check_axioms_64.lean
